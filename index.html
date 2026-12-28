@@ -137,7 +137,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.velocity.set((Math.random()-0.5)*0.15, 0, (Math.random()-0.5)*0.15);
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
-  rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false;
+  rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false; window._phys=false;
   if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=0.32; o.material.depthWrite=false;} });
   msg.textContent = 'Fate is rolling…';
 };
@@ -164,10 +164,10 @@ function tick(now){
   if (!rolling) { last = now; if(canvas.style.display==='block'){controls.update(); renderer.render(scene,camera);} return; }
   const dt = Math.min((now-last)/1000, 0.05); last = now;
   
-  const t=(now-rollStart)/1800;
+  const t=(now-rollStart)/900;
   if(t<1){
     const side=window._side||1;
-    const pts=[[0,0.33,-0.028],[0,0.24,-0.028],[0.01,0.16,-0.02],[0,0.12,-0.028],[side*0.03,0.07,0.01],[side*0.035,0.03,0.055],[side*0.035,0.012,0.07]];
+    const pts=[[0,0.33,-0.028],[0,0.24,-0.028],[0.01,0.16,-0.02],[0,0.12,-0.028]];
     const seg=Math.min(pts.length-2,Math.floor(t*(pts.length-1)));
     const f=t*(pts.length-1)-seg;
     const a=pts[seg],b=pts[seg+1];
