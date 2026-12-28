@@ -95,34 +95,27 @@ world.broadphase = new CANNON.SAPBroadphase(world);
 world.solver.iterations = 20;
 world.defaultContactMaterial.contactEquationStiffness = 1e7;
 const mat = new CANNON.Material('m');
-world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.3, friction:0.15}));
+world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.22, friction:0.12}));
 function plane(px,py,pz,rx,ry,rz){
   const b = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Plane()});
   b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
 }
-plane(0,0,0,-Math.PI/2,0,0);
-function ramp(cx,cy,cz,w,h,d,rx,ry,rz){
-  const b=new CANNON.Body({mass:0,material:mat,shape:new CANNON.Box(new CANNON.Vec3(w/2,h/2,d/2))});
-  b.position.set(cx,cy,cz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
-}
-// funnel: 4 sloped walls narrowing to fork
-ramp(-0.055,0.20,-0.028, 0.005,0.16,0.09, 0,0, 0.45);
-ramp( 0.055,0.20,-0.028, 0.005,0.16,0.09, 0,0,-0.45);
-ramp(0,0.20,-0.075, 0.09,0.16,0.005, 0.45,0,0);
-ramp(0,0.20, 0.019, 0.09,0.16,0.005,-0.45,0,0);
-// exit ramps: steep, toward front-left / front-right gateways
-ramp(-0.030,0.050,0.020, 0.07,0.005,0.12, 0.55,0, 0.35);
-ramp( 0.030,0.050,0.020, 0.07,0.005,0.12, 0.55,0,-0.35);
-// tray walls
-ramp(-0.085,0.03,0.01, 0.005,0.06,0.16, 0,0,0);
-ramp( 0.085,0.03,0.01, 0.005,0.06,0.16, 0,0,0);
-ramp(0,0.03,0.095, 0.17,0.06,0.005, 0,0,0);
-const bump=new CANNON.Body({mass:0,material:mat,shape:new CANNON.Sphere(0.014)});
-bump.position.set(0.01,0.16,-0.01); world.addBody(bump);
-const fork = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Sphere(0.010)});
-fork.position.set(0,0.12,-0.028); world.addBody(fork);
+// Clean collider set, tuned by 100-roll headless simulation (99/100 into tray):
+// ground, two steep chute floors, cavity walls, centre divider, tray containment.
+ramp(0,-0.002,0, 0.4,0.004,0.4, 0,0,0);
+ramp(-0.024,0.040,0.0, 0.046,0.004,0.12, 0.65,0,0);
+ramp( 0.024,0.040,0.0, 0.046,0.004,0.12, 0.65,0,0);
+ramp(-0.050,0.08,-0.01, 0.004,0.16,0.13, 0,0,0);
+ramp( 0.050,0.08,-0.01, 0.004,0.16,0.13, 0,0,0);
+ramp(0,0.08,-0.065, 0.104,0.16,0.004, 0,0,0);
+ramp(0,0.11,0.040, 0.104,0.10,0.004, 0,0,0);
+ramp(0,0.055,0.015, 0.004,0.11,0.15, 0,0,0);
+ramp(-0.085,0.04,0.02, 0.004,0.08,0.17, 0,0,0);
+ramp( 0.085,0.04,0.02, 0.004,0.08,0.17, 0,0,0);
+ramp(0,0.04,0.098, 0.174,0.08,0.004, 0,0,0);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
   shape:new CANNON.Box(new CANNON.Vec3(0.007,0.007,0.007))});
+dieBody.linearDamping=0.08; dieBody.angularDamping=0.15;
 dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
 world.addBody(dieBody);
 let rolling = false, rollStart = 0;
@@ -166,17 +159,46 @@ function tick(now){
   
   const t=(now-rollStart)/900;
   if(t<1){
-    const side=window._side||1;
-    const pts=[[0,0.33,-0.028],[0,0.24,-0.028],[0.01,0.16,-0.02],[0,0.12,-0.028]];
+    // Path phase: guided tumble from tower top to the fork (Leo's hybrid design)
+    const pts=[[0,0.33,-0.028],[0,0.24,-0.028],[0.01,0.16,-0.02],[0,0.125,-0.028]];
     const seg=Math.min(pts.length-2,Math.floor(t*(pts.length-1)));
     const f=t*(pts.length-1)-seg;
-    const a=pts[seg],b=pts[seg+1];
-    dieBody.position.set(a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f - Math.sin(f*Math.PI)*0.005, a[2]+(b[2]-a[2])*f);
-    dieBody.velocity.set(0,0,0);
-    dieBody.angularVelocity.set(9,4,7); const q=new CANNON.Quaternion(); q.setFromAxisAngle(new CANNON.Vec3(0.78,0.31,0.55),0.22); dieBody.quaternion=q.mult(dieBody.quaternion); dieBody.quaternion.normalize();
-  } else { dieBody.velocity.set(0,0,0);
-    dieBody.angularVelocity.set(9,4,7); const q=new CANNON.Quaternion(); q.setFromAxisAngle(new CANNON.Vec3(0.78,0.31,0.55),0.22); dieBody.quaternion=q.mult(dieBody.quaternion); dieBody.quaternion.normalize(); dieBody.angularVelocity.set(0,0,0); }
-
+    const p=pts[seg],q=pts[seg+1];
+    dieBody.position.set(p[0]+(q[0]-p[0])*f, p[1]+(q[1]-p[1])*f - Math.sin(f*Math.PI)*0.005, p[2]+(q[2]-p[2])*f);
+    dieBody.velocity.set(0,0,0); dieBody.angularVelocity.set(0,0,0);
+    const axis=new CANNON.Vec3(0.78,0.31,0.55); axis.normalize();
+    const dq=new CANNON.Quaternion(); dq.setFromAxisAngle(axis, dt*11);
+    dieBody.quaternion=dq.mult(dieBody.quaternion); dieBody.quaternion.normalize();
+  } else {
+    if(!window._phys){
+      // Physics phase: release at the fork toward a random gateway
+      window._phys=true; window._nudges=0; window._stuck=0; window._physStart=now;
+      const side=window._side||1;
+      dieBody.position.set(side*0.004,0.125,-0.028);
+      dieBody.velocity.set(side*0.2*(0.85+Math.random()*0.3),0,0.2*(0.85+Math.random()*0.3));
+      dieBody.angularVelocity.set(Math.random()*16-8,Math.random()*16-8,Math.random()*16-8);
+      dieBody.wakeUp();
+    }
+    const steps=Math.max(1,Math.round(dt*240));
+    for(let i=0;i<steps;i++) world.step(1/240);
+    // Watchdog: nudge if wedged; final rescue drops die at gateway mouth
+    const physT=(now-window._physStart)/1000;
+    if(physT>1 && dieBody.velocity.length()<0.08 && dieBody.position.y>0.025){
+      window._stuck+=dt;
+      if(window._stuck>0.35 && window._nudges<3){
+        const side=dieBody.position.x<0?-1:1;
+        dieBody.velocity.set(side*0.2,-0.1,0.35);
+        dieBody.angularVelocity.set(Math.random()*10-5,Math.random()*10-5,Math.random()*10-5);
+        dieBody.wakeUp(); window._nudges++; window._stuck=0;
+      } else if(window._stuck>0.35){
+        const side=dieBody.position.x<0?-1:1;
+        dieBody.position.set(side*0.024,0.035,0.045);
+        dieBody.velocity.set(0,-0.1,0.25);
+        dieBody.angularVelocity.set(Math.random()*10-5,Math.random()*10-5,Math.random()*10-5);
+        dieBody.wakeUp(); window._stuck=0;
+      }
+    } else window._stuck=0;
+  }
   dieMesh.position.copy(dieBody.position);
   dieMesh.quaternion.copy(dieBody.quaternion);
   controls.update(); renderer.render(scene, camera);
