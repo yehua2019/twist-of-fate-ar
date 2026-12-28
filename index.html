@@ -100,6 +100,10 @@ function plane(px,py,pz,rx,ry,rz){
   const b = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Plane()});
   b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
 }
+function ramp(px,py,pz,sx,sy,sz,rx,ry,rz){
+  const b=new CANNON.Body({mass:0,material:mat,shape:new CANNON.Box(new CANNON.Vec3(sx/2,sy/2,sz/2))});
+  b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
+}
 // Clean collider set, tuned by 100-roll headless simulation (99/100 into tray):
 // ground, two steep chute floors, cavity walls, centre divider, tray containment.
 ramp(0,-0.002,0, 0.4,0.004,0.4, 0,0,0);
