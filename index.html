@@ -10,7 +10,7 @@
   h1{font-size:20px;margin:16px 8px 4px}
   p{color:#bbb;margin:4px 16px 12px;font-size:14px}
   .wrap{position:relative;max-width:640px;margin:0 auto}
-  model-viewer{width:100%;height:62vh;background:#1a1a1a}
+  model-viewer{width:100%;height:52vh;background:#1a1a1a}
   #gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
   .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}
   button{background:#2a2a2a;color:#eee;border:1px solid #555;border-radius:20px;padding:8px 16px;font-size:14px;cursor:pointer}
@@ -121,6 +121,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
   rolling = true; rollStart = performance.now();
+  if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=0.32; o.material.depthWrite=false;} });
   msg.textContent = 'Fate is rolling…';
 };
 function topFace(){
@@ -155,7 +156,9 @@ function tick(now){
     rolling = false;
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.textContent = `Rolled a ${topFace()} — out the ${side} gateway. Fate has decided.`;
-    setTimeout(() => { canvas.style.display='none'; mv.style.visibility='visible'; }, 2600);
+    setTimeout(() => { canvas.style.display='none'; mv.style.visibility='visible';
+      if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=1; o.material.transparent=false; o.material.depthWrite=true;} });
+    }, 2600);
   }
 }
 requestAnimationFrame(tick);
