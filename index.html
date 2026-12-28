@@ -110,7 +110,7 @@ world.broadphase = new CANNON.SAPBroadphase(world);
 world.solver.iterations = 20;
 world.defaultContactMaterial.contactEquationStiffness = 1e7;
 const mat = new CANNON.Material('m');
-world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.35, friction:0.9}));
+world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.15, friction:1.2}));
 function plane(px,py,pz,rx,ry,rz){
   const b = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Plane()});
   b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
