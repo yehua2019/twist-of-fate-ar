@@ -211,7 +211,7 @@ function tick(now){
   controls.update(); renderer.render(scene, camera);
   const settled = dieBody.sleepState === 2 ||
     (now-rollStart > 2500 && dieBody.velocity.length() < 0.05 && dieBody.position.y < 0.03);
-  if (settled || now-rollStart > 6000){
+  if (settled || now-rollStart > 4000){
     rolling = false;
     const faces=[[0,0,0],[Math.PI,0,0],[Math.PI/2,0,0],[-Math.PI/2,0,0],[0,0,Math.PI/2],[0,0,-Math.PI/2]];
     let bf=faces[0],bd=9; faces.forEach(f=>{const d=Math.abs(dieMesh.rotation.x-f[0])+Math.abs(dieMesh.rotation.z-f[2]); if(d<bd){bd=d;bf=f;}});
