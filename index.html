@@ -157,7 +157,7 @@ addEventListener('resize', resize);
 let last = performance.now();
 function tick(now){
   requestAnimationFrame(tick);
-  if (!rolling) { last = now; return; }
+  if (!rolling) { last = now; if(canvas.style.display==='block'){controls.update(); renderer.render(scene,camera);} return; }
   const dt = Math.min((now-last)/1000, 0.05); last = now;
   world.step(1/120, dt, 6);
   dieMesh.position.copy(dieBody.position);
