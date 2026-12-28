@@ -175,7 +175,7 @@ function tick(now){
       window._phys=true; window._nudges=0; window._stuck=0; window._physStart=now;
       const side=window._side||1;
       dieBody.position.set(side*0.004,0.125,-0.028);
-      dieBody.velocity.set(side*0.2*(0.85+Math.random()*0.3),0,0.2*(0.85+Math.random()*0.3));
+      dieBody.velocity.set(side*0.25,-0.3,0.55);
       dieBody.angularVelocity.set(Math.random()*16-8,Math.random()*16-8,Math.random()*16-8);
       dieBody.wakeUp();
     }
