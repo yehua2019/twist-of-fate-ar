@@ -28,7 +28,7 @@
 <p>Drag to rotate. Pick a finish, roll the die, then place the tower on your desk in AR.</p>
 <div class="wrap">
   <model-viewer id="mv" src="yin-yang-bronze.glb" ios-src="yin-yang-bronze.usdz"
-    ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate
+    ar ar-modes="webxr scene-viewer quick-look" camera-controls
     shadow-intensity="1" alt="Yin and Yang dice tower"></model-viewer>
   <canvas id="gl"></canvas>
 </div>
@@ -166,7 +166,7 @@ function tick(now){
     rolling = false;
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.textContent = `Rolled a ${topFace()} — out the ${side} gateway. Fate has decided.`;
-    setTimeout(() => { canvas.style.display='none'; mv.style.visibility='visible';
+    setTimeout(() => { /* keep physics scene visible */
       if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=1; o.material.transparent=false; o.material.depthWrite=true;} });
     }, 2600);
   }
