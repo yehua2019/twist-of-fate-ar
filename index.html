@@ -176,7 +176,7 @@ function tick(now){
   if (!rolling) { last = now; if(canvas.style.display==='block'){controls.update(); renderer.render(scene,camera);} return; }
   const dt = Math.min((now-last)/1000, 0.05); last = now;
   
-  const t=(now-rollStart)/900;
+  let t=(now-rollStart)/900;
   if(t<2.2){ t=t/2.2;
     // Path phase: guided tumble from tower top to the fork (Leo's hybrid design)
     const side=window._side||1;
