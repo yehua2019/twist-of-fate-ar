@@ -157,7 +157,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
   rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false; window._phys=false;
   if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=false; o.material.opacity=1; o.material.depthWrite=true;} });
-  msg.textContent = 'Fate is rolling…';
+  msg.textContent = 'Fate is rolling…'; try{const ac=new AudioContext();[0,150,300,450].forEach(t=>setTimeout(()=>{const o=ac.createOscillator();o.frequency.value=200+Math.random()*200;o.connect(ac.destination);o.start();o.stop(ac.currentTime+0.05);},t));}catch(e){}
 };
 function topFace(){
   const up = new THREE.Vector3(0,1,0);
