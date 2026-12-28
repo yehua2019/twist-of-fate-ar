@@ -86,12 +86,14 @@ function dieTexture(n){
   return new THREE.CanvasTexture(c);
 }
 const dieMesh = new THREE.Mesh(
-  new THREE.BoxGeometry(0.017,0.017,0.017),
+  new THREE.BoxGeometry(0.014,0.014,0.014),
   [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
 );
 dieMesh.visible = false; scene.add(dieMesh);
 const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
 world.broadphase = new CANNON.SAPBroadphase(world);
+world.solver.iterations = 20;
+world.defaultContactMaterial.contactEquationStiffness = 1e7;
 const mat = new CANNON.Material('m');
 world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.3, friction:0.15}));
 function plane(px,py,pz,rx,ry,rz){
@@ -118,7 +120,7 @@ ramp(0,0.03,0.095, 0.17,0.06,0.005, 0,0,0);
 const fork = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Sphere(0.010)});
 fork.position.set(0,0.12,-0.028); world.addBody(fork);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
-  shape:new CANNON.Box(new CANNON.Vec3(0.0085,0.0085,0.0085))});
+  shape:new CANNON.Box(new CANNON.Vec3(0.007,0.007,0.007))});
 dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
 world.addBody(dieBody);
 let rolling = false, rollStart = 0;
@@ -159,7 +161,7 @@ function tick(now){
   requestAnimationFrame(tick);
   if (!rolling) { last = now; if(canvas.style.display==='block'){controls.update(); renderer.render(scene,camera);} return; }
   const dt = Math.min((now-last)/1000, 0.05); last = now;
-  world.step(1/120, dt, 6);
+  world.step(1/240, dt, 12);
   dieMesh.position.copy(dieBody.position);
   dieMesh.quaternion.copy(dieBody.quaternion);
   controls.update(); renderer.render(scene, camera);
