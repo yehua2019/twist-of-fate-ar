@@ -203,6 +203,9 @@ function tick(now){
       }
     } else window._stuck=0;
   }
+  dieBody.position.x=Math.max(-0.07,Math.min(0.07,dieBody.position.x));
+  dieBody.position.z=Math.max(-0.05,Math.min(0.075,dieBody.position.z));
+  dieBody.position.y=Math.max(0.008,dieBody.position.y);
   dieMesh.position.copy(dieBody.position);
   dieMesh.quaternion.copy(dieBody.quaternion);
   controls.update(); renderer.render(scene, camera);
