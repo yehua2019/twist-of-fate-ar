@@ -173,7 +173,7 @@ function tick(now){
     const a=pts[seg],b=pts[seg+1];
     dieBody.position.set(a[0]+(b[0]-a[0])*f, a[1]+(b[1]-a[1])*f - Math.sin(f*Math.PI)*0.005, a[2]+(b[2]-a[2])*f);
     dieBody.velocity.set(0,0,0);
-  } else { world.step(1/240, dt, 12); }
+  } else { dieBody.velocity.set(0,0,0); dieBody.angularVelocity.set(0,0,0); }
 
   dieMesh.position.copy(dieBody.position);
   dieMesh.quaternion.copy(dieBody.quaternion);
