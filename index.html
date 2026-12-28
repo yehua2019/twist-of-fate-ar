@@ -149,7 +149,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.velocity.set((Math.random()-0.5)*0.15, 0, (Math.random()-0.5)*0.15);
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
-  rolling = true; rollStart = performance.now(); window._side = (window._side||1)*-1; if(Math.random()<0.3) window._side*=-1; window._snapped=false; window._phys=false;
+  rolling = true; rollStart = performance.now(); window._side = (window._side===1?-1:1); window._snapped=false; window._phys=false;
   if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=false; o.material.opacity=1; o.material.depthWrite=true;} });
   msg.textContent = 'Fate is rolling…';
 };
