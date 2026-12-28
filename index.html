@@ -72,7 +72,7 @@ table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(0.5, 1, 0.6); scene.add(sun);
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0,0.10,-0.01); controls.enableDamping=true; const gizmo=new TransformControls(camera,canvas); gizmo.addEventListener('dragging-changed',e=>controls.enabled=!e.value); scene.add(gizmo); window._gizmo=gizmo;
+controls.target.set(0,0.10,-0.01); controls.enableDamping=true; const gizmo=new TransformControls(camera,canvas); gizmo.showY=false; gizmo.addEventListener('objectChange',()=>{if(sel)sel.position.y=0.015;}); gizmo.addEventListener('dragging-changed',e=>controls.enabled=!e.value); scene.add(gizmo); window._gizmo=gizmo;
 window._handles=[]; let sel=null;
 canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const hit=ray.intersectObjects(window._handles);if(hit.length){sel=hit[0].object;window._gizmo.attach(sel);controls.enabled=false;}else{sel=null;window._gizmo.detach();controls.enabled=true;}});
 canvas.addEventListener('pointermove',e=>{if(!sel)return;const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-sel.position.y);const pt=new THREE.Vector3();ray.ray.intersectPlane(plane,pt);if(pt)sel.position.copy(pt);});
