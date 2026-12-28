@@ -236,7 +236,7 @@ function tick(now){
     dieMesh.rotation.set(bf[0],dieMesh.rotation.y,bf[2]); dieBody.quaternion.setFromEuler(bf[0],dieMesh.rotation.y,bf[2]);
     dieBody.position.y=Math.max(dieBody.position.y,0.008);
     const side = dieBody.position.x < 0 ? 'left' : 'right';
-    msg.textContent = `Rolled a ${topFace()} — out the ${side} gateway. Fate has decided.`;
+    msg.textContent = `Rolled a ${topFace()} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
     setTimeout(() => { /* keep physics scene visible */
       if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=1; o.material.transparent=false; o.material.depthWrite=true;} });
     }, 2600);
