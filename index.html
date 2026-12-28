@@ -195,10 +195,10 @@ function tick(now){
       // Physics phase: release at the fork toward a random gateway
       window._phys=true; window._nudges=0; window._stuck=0; window._physStart=now;
       const side=window._side||1;
-      dieBody.position.set(side*0.024,0.05,0.03);
+      dieBody.position.set(side*0.03,0.05,0.04);
       if(curTower==='heaven-earth' && side>0){ dieBody.position.set(0.05,0.125,0); dieBody.velocity.set(0.45,-0.12,0.05); }
       else if(curTower==='heaven-earth'){ dieBody.velocity.set(side*0.05,-0.12,0.45); }
-      else dieBody.velocity.set(side*0.04,-0.1,0.2);
+      else dieBody.velocity.set(0,-0.05,0.1);
       dieBody.angularVelocity.set(6,2,4);
       dieBody.wakeUp(); dieMesh.visible=true;
     }
