@@ -104,7 +104,7 @@ world.broadphase = new CANNON.SAPBroadphase(world);
 world.solver.iterations = 20;
 world.defaultContactMaterial.contactEquationStiffness = 1e7;
 const mat = new CANNON.Material('m');
-world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.25, friction:0.7}));
+world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.35, friction:0.9}));
 function plane(px,py,pz,rx,ry,rz){
   const b = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Plane()});
   b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
@@ -134,7 +134,7 @@ ramp(0,0.04,0.085, 0.174,0.08,0.012, 0,0,0);
 ramp(0,0.06,-0.06, 0.016,0.12,0.10, 0,0,0);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
   shape:new CANNON.Box(new CANNON.Vec3(0.007,0.007,0.007))});
-dieBody.linearDamping=0.2; dieBody.angularDamping=0.35;
+dieBody.linearDamping=0.35; dieBody.angularDamping=0.55;
 dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
 world.addBody(dieBody);
 let rolling = false, rollStart = 0;
