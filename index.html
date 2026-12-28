@@ -198,8 +198,8 @@ function tick(now){
       dieBody.position.set(side*0.028,0.04,0.044);
       if(curTower==='heaven-earth' && side>0){ dieBody.position.set(0.05,0.125,0); dieBody.velocity.set(0.45,-0.12,0.05); }
       else if(curTower==='heaven-earth'){ dieBody.velocity.set(side*0.05,-0.12,0.45); }
-      else dieBody.velocity.set(side*0.05,-0.05,0.18);
-      dieBody.angularVelocity.set(Math.random()*8-4,Math.random()*8-4,Math.random()*8-4);
+      else dieBody.velocity.set(side*0.03,-0.02,0.12);
+      dieBody.angularVelocity.set(6,2,4);
       dieBody.wakeUp(); dieMesh.visible=true;
     }
     const steps=Math.max(1,Math.round(dt*240));
