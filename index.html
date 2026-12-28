@@ -57,7 +57,7 @@ const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
-camera.position.set(0.42, 0.30, 0.55);
+camera.position.set(0.30, 0.28, 0.62);
 camera.lookAt(0, 0.11, 0);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 1.1));
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
@@ -96,14 +96,14 @@ function plane(px,py,pz,rx,ry,rz){
   b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
 }
 plane(0,0,0,-Math.PI/2,0,0);
-plane(-0.035,0.20,0, 0, Math.PI/2, 0.5);
-plane( 0.035,0.20,0, 0,-Math.PI/2,-0.5);
-plane(0,0.20,-0.035, 0.5,0,0);
-plane(0,0.20, 0.035,-0.5,0,0);
-plane(-0.055,0.075,0, 0,0, 0.55);
-plane( 0.055,0.075,0, 0,0,-0.55);
+plane(-0.035,0.20,-0.028, 0, Math.PI/2, 0.5);
+plane( 0.035,0.20,-0.028, 0,-Math.PI/2,-0.5);
+plane(0,0.20,-0.063, 0.5,0,0);
+plane(0,0.20, 0.007,-0.5,0,0);
+plane(-0.055,0.075,-0.01, -0.35,0, 0.55);
+plane( 0.055,0.075,-0.01, -0.35,0,-0.55);
 const fork = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Sphere(0.012)});
-fork.position.set(0,0.125,0); world.addBody(fork);
+fork.position.set(0,0.125,-0.028); world.addBody(fork);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
   shape:new CANNON.Box(new CANNON.Vec3(0.012,0.012,0.012))});
 dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
@@ -116,7 +116,7 @@ document.getElementById('roll').onclick = () => {
   resize();
   dieMesh.visible = true;
   dieBody.wakeUp();
-  dieBody.position.set((Math.random()-0.5)*0.02, 0.34, (Math.random()-0.5)*0.02);
+  dieBody.position.set((Math.random()-0.5)*0.015, 0.33, -0.028+(Math.random()-0.5)*0.015);
   dieBody.velocity.set((Math.random()-0.5)*0.15, 0, (Math.random()-0.5)*0.15);
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
