@@ -67,7 +67,7 @@ camera.lookAt(0, 0.10, -0.01);
 scene.background=new THREE.Color(0x3a2a1e);
 new THREE.TextureLoader().load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping; scene.environment=t; scene.background=t;});
 scene.add(new THREE.HemisphereLight(0xffe8cc, 0x443322, 2.5));
-const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({color:0x5a3d28,roughness:0.9}));
+const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({color:0x8b6f47,roughness:0.9}));
 table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(0.5, 1, 0.6); scene.add(sun);
@@ -157,7 +157,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
   rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false; window._phys=false;
   if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=false; o.material.opacity=1; o.material.depthWrite=true;} });
-  msg.textContent = 'Fate is rolling…'; try{const ac=new AudioContext();[0,150,300,450].forEach(t=>setTimeout(()=>{const o=ac.createOscillator();o.frequency.value=800+Math.random()*400;o.connect(ac.destination);o.start();o.stop(ac.currentTime+0.05);},t));}catch(e){}
+  msg.textContent = 'Fate is rolling…'; try{const ac=new AudioContext();[0,150,300,450].forEach(t=>setTimeout(()=>{const o=ac.createOscillator();o.frequency.value=1200+Math.random()*600;o.connect(ac.destination);o.start();o.stop(ac.currentTime+0.05);},t));}catch(e){}
 };
 function topFace(){
   const up = new THREE.Vector3(0,1,0);
