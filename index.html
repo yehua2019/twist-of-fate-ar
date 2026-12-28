@@ -234,7 +234,7 @@ function tick(now){
   const settled = dieBody.sleepState === 2 ||
     (now-rollStart > 2500 && dieBody.velocity.length() < 0.05 && dieBody.position.y < 0.03);
   if (settled || now-rollStart > 4000){
-    rolling = false;
+    rolling = false; const _top=topFace();
     
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.innerHTML = `<span style='font-size:48px'>🎲 ${_top}</span><br>Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
