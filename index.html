@@ -99,6 +99,8 @@ const dieMesh = new THREE.Mesh(
   [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
 );
 dieMesh.visible = false; scene.add(dieMesh);
+const arrowMat=new THREE.MeshBasicMaterial({color:0xff0000});
+[[0,0.04,0.06,0,0,1],[0.045,0.04,0.02,1,0,0]].forEach(a=>{const cone=new THREE.Mesh(new THREE.ConeGeometry(0.01,0.03,12),arrowMat);cone.position.set(a[0],a[1],a[2]);cone.rotation.set(a[5]?Math.PI/2:0,0,a[3]?-Math.PI/2:0);scene.add(cone);});
 const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
 world.broadphase = new CANNON.SAPBroadphase(world);
 world.solver.iterations = 20;
