@@ -205,7 +205,7 @@ function tick(now){
   }
   dieBody.position.x=Math.max(-0.05,Math.min(0.05,dieBody.position.x));
   dieBody.position.z=Math.max(-0.05,Math.min(0.075,dieBody.position.z));
-  dieBody.position.y=Math.max(0.022,dieBody.position.y);
+  dieBody.position.y=Math.max(0.008,dieBody.position.y);
   dieMesh.position.copy(dieBody.position);
   dieMesh.quaternion.copy(dieBody.quaternion);
   controls.update(); renderer.render(scene, camera);
