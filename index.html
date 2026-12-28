@@ -199,7 +199,7 @@ function tick(now){
       dieBody.wakeUp(); dieMesh.visible=true;
     }
     const steps=Math.max(1,Math.round(dt*240));
-    for(let i=0;i<steps;i++) world.step(1/240);
+    for(let i=0;i<steps*2;i++) world.step(1/480);
     // Watchdog: nudge if wedged; final rescue drops die at gateway mouth
     const physT=(now-window._physStart)/1000;
     if(physT>0.6 && dieBody.velocity.length()<0.08 && dieBody.position.y>0.06){
