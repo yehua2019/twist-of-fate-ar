@@ -235,7 +235,7 @@ function tick(now){
     (now-rollStart > 2500 && dieBody.velocity.length() < 0.05 && dieBody.position.y < 0.03);
   if (settled || now-rollStart > 4000){
     rolling = false;
-    dieBody.position.y=0.007; dieMesh.position.y=0.007;
+    dieBody.position.y=0.015; dieMesh.position.y=0.015;
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.textContent = `Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
     setTimeout(() => { /* keep physics scene visible */
