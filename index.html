@@ -75,7 +75,7 @@ controls.target.set(0,0.10,-0.01); controls.enableDamping=true;
 window._handles=[]; let sel=null;
 canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const hit=ray.intersectObjects(window._handles);if(hit.length){sel=hit[0].object;controls.enabled=false;}});
 canvas.addEventListener('pointermove',e=>{if(!sel)return;const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-sel.position.y);const pt=new THREE.Vector3();ray.ray.intersectPlane(plane,pt);if(pt)sel.position.copy(pt);});
-canvas.addEventListener('pointerup',()=>{sel=null;controls.enabled=true;}); document.getElementById('confirmCube').onclick=()=>{msg.textContent='障碍物: '+window._cube.position.x.toFixed(3)+','+window._cube.position.y.toFixed(3)+','+window._cube.position.z.toFixed(3)+' 旋转:'+window._cube.rotation.y.toFixed(2);};
+canvas.addEventListener('pointerup',()=>{sel=null;controls.enabled=true;}); document.getElementById('confirmCube').onclick=()=>{msg.textContent='障碍物1: '+window._cubes[0].position.x.toFixed(3)+','+window._cubes[0].position.y.toFixed(3)+','+window._cubes[0].position.z.toFixed(3)+' | 障碍物2: '+window._cubes[1].position.x.toFixed(3)+','+window._cubes[1].position.y.toFixed(3)+','+window._cubes[1].position.z.toFixed(3);};
 let tower = null;
 const loader = new GLTFLoader();
 function loadTower(mat){
@@ -102,7 +102,7 @@ const dieMesh = new THREE.Mesh(
   new THREE.BoxGeometry(0.014,0.014,0.014),
   [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
 );
-dieMesh.visible = false; scene.add(dieMesh); window._cube=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.03,0.03),new THREE.MeshBasicMaterial({color:0x3388ff,transparent:true,opacity:0.6})); window._cube.position.set(0,0.03,0.06); scene.add(window._cube); window._handles=[window._cube];
+dieMesh.visible = false; scene.add(dieMesh); window._cubes=[[0.02,0.03,0.05,0x3388ff],[-0.05,0.03,-0.02,0xff8833]].map(a=>{const c=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.03,0.02),new THREE.MeshBasicMaterial({color:a[3],transparent:true,opacity:0.6}));c.position.set(a[0],a[1],a[2]);scene.add(c);return c;}); window._handles=window._cubes;
 
 const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
 world.broadphase = new CANNON.SAPBroadphase(world);
