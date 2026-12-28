@@ -114,9 +114,9 @@ ramp( 0.050,0.08,-0.01, 0.004,0.16,0.13, 0,0,0);
 ramp(0,0.08,-0.065, 0.104,0.16,0.004, 0,0,0);
 ramp(0,0.11,0.040, 0.104,0.10,0.004, 0,0,0);
 ramp(0,0.055,0.015, 0.004,0.11,0.15, 0,0,0);
-ramp(-0.085,0.04,0.02, 0.004,0.08,0.17, 0,0,0);
-ramp( 0.085,0.04,0.02, 0.004,0.08,0.17, 0,0,0);
-ramp(0,0.04,0.085, 0.174,0.08,0.004, 0,0,0);
+ramp(-0.085,0.04,0.02, 0.012,0.08,0.17, 0,0,0);
+ramp( 0.085,0.04,0.02, 0.012,0.08,0.17, 0,0,0);
+ramp(0,0.04,0.085, 0.174,0.08,0.012, 0,0,0);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
   shape:new CANNON.Box(new CANNON.Vec3(0.007,0.007,0.007))});
 dieBody.linearDamping=0.08; dieBody.angularDamping=0.15;
@@ -179,7 +179,7 @@ function tick(now){
       window._phys=true; window._nudges=0; window._stuck=0; window._physStart=now;
       const side=window._side||1;
       dieBody.position.set(side*0.004,0.125,-0.028);
-      dieBody.velocity.set(side*0.18,-0.15,0.38);
+      dieBody.velocity.set(side*0.14,-0.12,0.30);
       dieBody.angularVelocity.set(Math.random()*16-8,Math.random()*16-8,Math.random()*16-8);
       dieBody.wakeUp(); dieMesh.visible=true;
     }
