@@ -235,7 +235,7 @@ function tick(now){
     (now-rollStart > 2500 && dieBody.velocity.length() < 0.05 && dieBody.position.y < 0.03);
   if (settled || now-rollStart > 4000){
     rolling = false;
-    const _inTray=Math.abs(dieBody.position.x)<0.1&&dieBody.position.z>-0.05&&dieBody.position.z<0.11; dieBody.position.y=_inTray?0.017:0.002; dieMesh.position.y=dieBody.position.y;
+    const _inTray=Math.abs(dieBody.position.x)<0.1&&dieBody.position.z>-0.05&&dieBody.position.z<0.11; const _base={'yin-yang':0.017,'water-fire':0.015,'heaven-earth':0.017}[curTower]||0.017; dieBody.position.y=_inTray?_base:0.002; dieMesh.position.y=dieBody.position.y;
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.textContent = `Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
     setTimeout(() => { /* keep physics scene visible */
