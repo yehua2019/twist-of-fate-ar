@@ -202,7 +202,7 @@ function tick(now){
       window._phys=true; window._nudges=0; window._stuck=0; window._physStart=now;
       const side=window._side||1;
       dieBody.position.set(side*0.03,0.05,0.04);
-      if(curTower==='heaven-earth' && side>0){ dieBody.position.set(-0.009,0.04,-0.023); dieBody.velocity.set(0.08,-0.05,0); }
+      if(curTower==='heaven-earth' && side>0){ dieBody.position.set(-0.009,0.04,-0.023); dieBody.velocity.set(-0.08,-0.05,0); }
       else if(curTower==='heaven-earth'){ dieBody.position.set(0.023,0.04,0.017); dieBody.velocity.set(0,-0.05,0.15); }
       else dieBody.velocity.set(0,-0.05,0.1);
       dieBody.angularVelocity.set(6,2,4);
