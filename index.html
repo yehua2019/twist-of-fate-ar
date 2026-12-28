@@ -33,6 +33,9 @@
   <canvas id="gl"></canvas>
 </div>
 <div class="row" id="mats">
+  <button data-t="yin-yang" class="on">Yin & Yang</button>
+  <button data-t="water-fire">Water & Fire</button>
+  <button data-t="heaven-earth">Heaven & Earth</button><br>
   <button data-m="bronze" class="on">Bronze</button>
   <button data-m="obsidian">Obsidian</button>
   <button data-m="jade">Jade</button>
@@ -50,9 +53,9 @@ const mv = document.getElementById('mv');
 document.querySelectorAll('#mats button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#mats button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
-  mv.src = `yin-yang-${b.dataset.m}.glb`;
-  mv.setAttribute('ios-src', `yin-yang-${b.dataset.m}.usdz`);
-  loadTower(b.dataset.m);
+  mv.src = `${curTower}-${b.dataset.m}.glb`;
+  mv.setAttribute('ios-src', `${curTower}-${b.dataset.m}.usdz`);
+  curMat=b.dataset.m; loadTower(b.dataset.m);
 });
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
@@ -72,11 +75,13 @@ controls.target.set(0,0.10,-0.01); controls.enableDamping=true;
 let tower = null;
 const loader = new GLTFLoader();
 function loadTower(mat){
-  loader.load(`yin-yang-${mat}.glb`, g => {
+  loader.load(`${curTower}-${mat}.glb`, g => {
     if (tower) scene.remove(tower);
     tower = g.scene; scene.add(tower);
   });
 }
+let curTower='yin-yang'; let curMat='bronze';
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{curTower=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));mv.src=`${curTower}-${curMat}.glb`;mv.setAttribute('ios-src',`${curTower}-${curMat}.usdz`);loadTower(curMat);});
 loadTower('bronze');
 function dieTexture(n){
   const c = document.createElement('canvas'); c.width = c.height = 128;
