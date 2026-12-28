@@ -1,62 +1,164 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TWIST OF FATE — Yin & Yang Tower in AR</title>
-<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<title>TWIST OF FATE — Yin & Yang Dice Tower in AR</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <style>
-body{margin:0;font-family:system-ui;background:#111;color:#eee;text-align:center}
-model-viewer{width:100%;height:68vh;background:radial-gradient(#2a2a2a,#141414)}
-h1{font-size:19px;margin:12px 8px 4px} p{opacity:.85;margin:6px 16px}
-a{color:#e8c87a}
-.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px}
-button{background:#222;color:#eee;border:1px solid #555;border-radius:20px;padding:8px 16px;font-size:15px}
-button.on{background:#e8c87a;color:#111;border-color:#e8c87a}
-#roll{background:#e8c87a;color:#111;font-weight:700;border:none;padding:12px 28px;border-radius:24px;font-size:17px}
-#die{position:absolute;font-size:34px;pointer-events:none;opacity:0;z-index:5}
-.wrap{position:relative}
-</style></head><body>
-<h1>TWIST OF FATE — Yin &amp; Yang Dice Tower</h1>
-<p>Pick a material, roll the die, then place it on your table in AR.</p>
+  body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;text-align:center}
+  h1{font-size:20px;margin:16px 8px 4px}
+  p{color:#bbb;margin:4px 16px 12px;font-size:14px}
+  .wrap{position:relative;max-width:640px;margin:0 auto}
+  model-viewer{width:100%;height:62vh;background:#1a1a1a}
+  #gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}
+  button{background:#2a2a2a;color:#eee;border:1px solid #555;border-radius:20px;padding:8px 16px;font-size:14px;cursor:pointer}
+  button.on{background:#c9a227;color:#111;border-color:#c9a227}
+  #roll{background:#c9a227;color:#111;font-weight:700;border:none;padding:10px 22px}
+  #msg{min-height:22px;color:#c9a227;font-weight:600}
+  a{color:#c9a227}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/","cannon-es":"https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"}}
+</script>
+</head>
+<body>
+<h1>TWIST OF FATE — Yin &amp; Yang</h1>
+<p>Drag to rotate. Pick a finish, roll the die, then place the tower on your desk in AR.</p>
 <div class="wrap">
-<model-viewer id="mv" src="yin-yang-bronze.glb" ios-src="yin-yang-bronze.usdz" ar ar-modes="webxr scene-viewer quick-look"
- camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" exposure="1.1" alt="Yin and Yang dual-exit dice tower"></model-viewer>
-<div id="die">🎲</div>
+  <model-viewer id="mv" src="yin-yang-bronze.glb" ios-src="yin-yang-bronze.usdz"
+    ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate
+    shadow-intensity="1" alt="Yin and Yang dice tower"></model-viewer>
+  <canvas id="gl"></canvas>
 </div>
-<div class="btns" id="mats">
-<button data-m="bronze" class="on">Bronze</button>
-<button data-m="obsidian">Obsidian</button>
-<button data-m="jade">Jade</button>
-<button data-m="stone">Stone</button>
+<div class="row" id="mats">
+  <button data-m="bronze" class="on">Bronze</button>
+  <button data-m="obsidian">Obsidian</button>
+  <button data-m="jade">Jade</button>
+  <button data-m="stone">Stone</button>
 </div>
-<button id="roll">🎲 Roll the die</button>
-<p id="result"></p>
+<div class="row"><button id="roll">🎲 Roll the die</button></div>
+<div id="msg"></div>
 <p><a href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths">Follow TWIST OF FATE on Kickstarter</a></p>
-<script>
-const mv=document.getElementById('mv');
-document.querySelectorAll('#mats button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('#mats button').forEach(x=>x.classList.remove('on'));
- b.classList.add('on');
- mv.src='yin-yang-'+b.dataset.m+'.glb';
- mv.setAttribute('ios-src','yin-yang-'+b.dataset.m+'.usdz');
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as CANNON from 'cannon-es';
+const mv = document.getElementById('mv');
+document.querySelectorAll('#mats button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#mats button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  mv.src = `yin-yang-${b.dataset.m}.glb`;
+  mv.setAttribute('ios-src', `yin-yang-${b.dataset.m}.usdz`);
+  loadTower(b.dataset.m);
 });
-const die=document.getElementById('die'),res=document.getElementById('result');
-document.getElementById('roll').onclick=()=>{
- const left=Math.random()<0.5, face=1+Math.floor(Math.random()*6);
- const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
- die.textContent=faces[face-1]; die.style.opacity=1; res.textContent='';
- const W=mv.clientWidth,H=mv.clientHeight;
- const pts=[[W*0.5,10],[W*0.5,H*0.25],[W*(left?0.42:0.58),H*0.55],[W*(left?0.3:0.7),H*0.85]];
- let t=0; const start=performance.now();
- function step(now){
-   t=(now-start)/1400; if(t>1)t=1;
-   const seg=Math.min(2,Math.floor(t*3)), lt=t*3-seg;
-   const [x1,y1]=pts[seg],[x2,y2]=pts[seg+1];
-   die.style.left=(x1+(x2-x1)*lt-17)+'px';
-   die.style.top=(y1+(y2-y1)*lt)+'px';
-   die.style.transform='rotate('+(t*720)+'deg)';
-   if(t<1)requestAnimationFrame(step);
-   else res.textContent='Rolled a '+face+' — out the '+(left?'left':'right')+' gateway. Fate has decided.';
- }
- requestAnimationFrame(step);
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
+camera.position.set(0.42, 0.30, 0.55);
+camera.lookAt(0, 0.11, 0);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x333333, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(0.5, 1, 0.6); scene.add(sun);
+let tower = null;
+const loader = new GLTFLoader();
+function loadTower(mat){
+  loader.load(`yin-yang-${mat}.glb`, g => {
+    if (tower) scene.remove(tower);
+    tower = g.scene; scene.add(tower);
+  });
+}
+loadTower('bronze');
+function dieTexture(n){
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f5f0e6'; x.fillRect(0,0,128,128);
+  x.fillStyle = '#222';
+  const P = {1:[[64,64]],2:[[36,36],[92,92]],3:[[32,32],[64,64],[96,96]],
+    4:[[36,36],[92,36],[36,92],[92,92]],5:[[32,32],[96,32],[64,64],[32,96],[96,96]],
+    6:[[36,28],[92,28],[36,64],[92,64],[36,100],[92,100]]}[n];
+  P.forEach(([a,b]) => { x.beginPath(); x.arc(a,b,13,0,7); x.fill(); });
+  return new THREE.CanvasTexture(c);
+}
+const dieMesh = new THREE.Mesh(
+  new THREE.BoxGeometry(0.024,0.024,0.024),
+  [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
+);
+dieMesh.visible = false; scene.add(dieMesh);
+const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
+world.broadphase = new CANNON.SAPBroadphase(world);
+const mat = new CANNON.Material('m');
+world.addContactMaterial(new CANNON.ContactMaterial(mat, mat, {restitution:0.35, friction:0.4}));
+function plane(px,py,pz,rx,ry,rz){
+  const b = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Plane()});
+  b.position.set(px,py,pz); b.quaternion.setFromEuler(rx,ry,rz); world.addBody(b);
+}
+plane(0,0,0,-Math.PI/2,0,0);
+plane(-0.035,0.20,0, 0, Math.PI/2, 0.5);
+plane( 0.035,0.20,0, 0,-Math.PI/2,-0.5);
+plane(0,0.20,-0.035, 0.5,0,0);
+plane(0,0.20, 0.035,-0.5,0,0);
+plane(-0.055,0.075,0, 0,0, 0.55);
+plane( 0.055,0.075,0, 0,0,-0.55);
+const fork = new CANNON.Body({mass:0, material:mat, shape:new CANNON.Sphere(0.012)});
+fork.position.set(0,0.125,0); world.addBody(fork);
+const dieBody = new CANNON.Body({mass:0.02, material:mat,
+  shape:new CANNON.Box(new CANNON.Vec3(0.012,0.012,0.012))});
+dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
+world.addBody(dieBody);
+let rolling = false, rollStart = 0;
+const msg = document.getElementById('msg');
+document.getElementById('roll').onclick = () => {
+  mv.style.visibility = 'hidden';
+  canvas.style.display = 'block';
+  resize();
+  dieMesh.visible = true;
+  dieBody.wakeUp();
+  dieBody.position.set((Math.random()-0.5)*0.02, 0.34, (Math.random()-0.5)*0.02);
+  dieBody.velocity.set((Math.random()-0.5)*0.15, 0, (Math.random()-0.5)*0.15);
+  dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
+  dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
+  rolling = true; rollStart = performance.now();
+  msg.textContent = 'Fate is rolling…';
 };
-</script></body></html>
+function topFace(){
+  const up = new THREE.Vector3(0,1,0);
+  const dirs = [[1,0,0,3],[-1,0,0,4],[0,1,0,1],[0,-1,0,6],[0,0,1,2],[0,0,-1,5]];
+  let best = 1, bd = -2;
+  dirs.forEach(([x,y,z,n]) => {
+    const d = new THREE.Vector3(x,y,z).applyQuaternion(dieMesh.quaternion).dot(up);
+    if (d > bd){ bd = d; best = n; }
+  });
+  return best;
+}
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  camera.aspect = w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+let last = performance.now();
+function tick(now){
+  requestAnimationFrame(tick);
+  if (!rolling) { last = now; return; }
+  const dt = Math.min((now-last)/1000, 0.05); last = now;
+  world.step(1/120, dt, 6);
+  dieMesh.position.copy(dieBody.position);
+  dieMesh.quaternion.copy(dieBody.quaternion);
+  renderer.render(scene, camera);
+  const settled = dieBody.sleepState === 2 ||
+    (now-rollStart > 2500 && dieBody.velocity.length() < 0.05 && dieBody.position.y < 0.03);
+  if (settled || now-rollStart > 6000){
+    rolling = false;
+    const side = dieBody.position.x < 0 ? 'left' : 'right';
+    msg.textContent = `Rolled a ${topFace()} — out the ${side} gateway. Fate has decided.`;
+    setTimeout(() => { canvas.style.display='none'; mv.style.visibility='visible'; }, 2600);
+  }
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
