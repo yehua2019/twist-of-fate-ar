@@ -189,7 +189,7 @@ function tick(now){
       window._phys=true; window._nudges=0; window._stuck=0; window._physStart=now;
       const side=window._side||1;
       dieBody.position.set(side*0.018,0.125,-0.028);
-      dieBody.velocity.set(side*0.14,-0.12,0.30);
+      dieBody.velocity.set(side*0.20,-0.12,0.45);
       dieBody.angularVelocity.set(Math.random()*8-4,Math.random()*8-4,Math.random()*8-4);
       dieBody.wakeUp(); dieMesh.visible=true;
     }
