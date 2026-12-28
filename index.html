@@ -237,7 +237,7 @@ function tick(now){
     rolling = false;
     
     const side = dieBody.position.x < 0 ? 'left' : 'right';
-    msg.textContent = `Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
+    msg.innerHTML = `<span style='font-size:48px'>🎲 ${_top}</span><br>Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
     setTimeout(() => { /* keep physics scene visible */
       if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=1; o.material.transparent=false; o.material.depthWrite=true;} });
     }, 2600);
