@@ -41,7 +41,7 @@
   <button data-m="jade">Jade</button>
   <button data-m="stone">Stone</button>
 </div>
-<div class="row"><button id="roll">🎲 Roll the die</button> <button id="confirmPath">确认动线</button></div>
+<div class="row"><button id="roll">🎲 Roll the die</button> <button id="confirmCube">确认障碍物</button></div>
 <div id="msg"></div>
 <p><a href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths">Follow TWIST OF FATE on Kickstarter</a></p>
 <script type="module">
@@ -75,7 +75,7 @@ controls.target.set(0,0.10,-0.01); controls.enableDamping=true;
 window._handles=[]; let sel=null;
 canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const hit=ray.intersectObjects(window._handles);if(hit.length){sel=hit[0].object;controls.enabled=false;}});
 canvas.addEventListener('pointermove',e=>{if(!sel)return;const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-sel.position.y);const pt=new THREE.Vector3();ray.ray.intersectPlane(plane,pt);if(pt)sel.position.copy(pt);});
-canvas.addEventListener('pointerup',()=>{sel=null;controls.enabled=true;}); document.getElementById('confirmPath').onclick=()=>{const pts=window._handles.map(h=>[h.position.x.toFixed(3),h.position.y.toFixed(3),h.position.z.toFixed(3)].join(','));msg.textContent='动线: '+pts.join(' | ');};
+canvas.addEventListener('pointerup',()=>{sel=null;controls.enabled=true;}); document.getElementById('confirmCube').onclick=()=>{msg.textContent='障碍物: '+window._cube.position.x.toFixed(3)+','+window._cube.position.y.toFixed(3)+','+window._cube.position.z.toFixed(3)+' 旋转:'+window._cube.rotation.y.toFixed(2);};
 let tower = null;
 const loader = new GLTFLoader();
 function loadTower(mat){
@@ -102,8 +102,7 @@ const dieMesh = new THREE.Mesh(
   new THREE.BoxGeometry(0.014,0.014,0.014),
   [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
 );
-dieMesh.visible = false; scene.add(dieMesh);
-window._paths=[[0,0.04,0.06,0,0.02,0.1],[-0.09,0.04,-0.02,-0.12,0.02,-0.02]]; window._paths.forEach(p=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p[0],p[1],p[2]),new THREE.Vector3(p[3],p[4],p[5])]);scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff0000}))); [p.slice(0,3),p.slice(3)].forEach((q,i)=>{const h=new THREE.Mesh(new THREE.SphereGeometry(0.012),new THREE.MeshBasicMaterial({color:i?0x00ff00:0xff0000}));h.position.set(q[0],q[1],q[2]);scene.add(h);window._handles.push(h);});});
+dieMesh.visible = false; scene.add(dieMesh); window._cube=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.03,0.03),new THREE.MeshBasicMaterial({color:0x3388ff,transparent:true,opacity:0.6})); window._cube.position.set(0,0.03,0.06); scene.add(window._cube); window._handles=[window._cube];
 
 const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
 world.broadphase = new CANNON.SAPBroadphase(world);
