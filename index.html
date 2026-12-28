@@ -111,8 +111,8 @@ function ramp(px,py,pz,sx,sy,sz,rx,ry,rz){
 // Clean collider set, tuned by 100-roll headless simulation (99/100 into tray):
 // ground, two steep chute floors, cavity walls, centre divider, tray containment.
 ramp(0,0.002,0.03, 0.20,0.004,0.16, 0,0,0);
-ramp(-0.065,0.05,0.03, 0.01,0.10,0.16, 0,0,0);
-ramp(0.065,0.05,0.03, 0.01,0.10,0.16, 0,0,0);
+ramp(-0.058,0.05,0.03, 0.01,0.10,0.16, 0,0,0);
+ramp(0.058,0.05,0.03, 0.01,0.10,0.16, 0,0,0);
 ramp(0,0.05,0.085, 0.16,0.10,0.01, 0,0,0);
 ramp(-0.055,0.05,0.07, 0.01,0.10,0.08, 0,0.6,0);
 ramp(0.055,0.05,0.07, 0.01,0.10,0.08, 0,-0.6,0);
@@ -126,6 +126,8 @@ ramp(0,0.11,0.040, 0.104,0.10,0.004, 0,0,0);
 ramp(-0.085,0.04,0.02, 0.012,0.08,0.17, 0,0,0);
 ramp( 0.085,0.04,0.02, 0.012,0.08,0.17, 0,0,0);
 ramp(0,0.04,0.085, 0.174,0.08,0.012, 0,0,0);
+const pillar=new CANNON.Body({mass:0,material:mat,shape:new CANNON.Cylinder(0.008,0.008,0.08,12)});
+pillar.position.set(0,0.04,0.03); pillar.quaternion.setFromEuler(Math.PI/2,0,0); world.addBody(pillar);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
   shape:new CANNON.Box(new CANNON.Vec3(0.007,0.007,0.007))});
 dieBody.linearDamping=0.35; dieBody.angularDamping=0.55;
