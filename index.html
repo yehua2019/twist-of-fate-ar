@@ -128,7 +128,7 @@ ramp( 0.085,0.04,0.02, 0.012,0.08,0.17, 0,0,0);
 ramp(0,0.04,0.085, 0.174,0.08,0.012, 0,0,0);
 const pillar=new CANNON.Body({mass:0,material:mat,shape:new CANNON.Cylinder(0.008,0.008,0.08,12)});
 pillar.position.set(0,0.04,0.03); pillar.quaternion.setFromEuler(Math.PI/2,0,0); world.addBody(pillar);
-ramp(0,0.06,-0.04, 0.016,0.12,0.14, 0,0,0);
+ramp(0,0.06,-0.04, 0.016,0.12,0.14, 0,0,0.7);
 const dieBody = new CANNON.Body({mass:0.02, material:mat,
   shape:new CANNON.Box(new CANNON.Vec3(0.007,0.007,0.007))});
 dieBody.linearDamping=0.35; dieBody.angularDamping=0.55;
