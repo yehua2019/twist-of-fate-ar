@@ -99,7 +99,7 @@ const dieMesh = new THREE.Mesh(
   [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
 );
 dieMesh.visible = false; scene.add(dieMesh);
-window._paths=[[0,0.04,0.06,0,0.02,0.1],[-0.09,0.04,-0.02,-0.12,0.02,-0.02]]; window._paths.forEach(p=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p[0],p[1],p[2]),new THREE.Vector3(p[3],p[4],p[5])]);scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff0000})));});
+window._paths=[[0,0.04,0.06,0,0.02,0.1],[-0.09,0.04,-0.02,-0.12,0.02,-0.02]]; window._paths.forEach(p=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p[0],p[1],p[2]),new THREE.Vector3(p[3],p[4],p[5])]);scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xff0000}))); [p.slice(0,3),p.slice(3)].forEach(q=>{const h=new THREE.Mesh(new THREE.SphereGeometry(0.012),new THREE.MeshBasicMaterial({color:0xff0000}));h.position.set(q[0],q[1],q[2]);scene.add(h);});});
 
 const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
 world.broadphase = new CANNON.SAPBroadphase(world);
