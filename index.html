@@ -177,7 +177,7 @@ function tick(now){
       dieBody.position.set(side*0.004,0.125,-0.028);
       dieBody.velocity.set(side*0.18,-0.15,0.38);
       dieBody.angularVelocity.set(Math.random()*16-8,Math.random()*16-8,Math.random()*16-8);
-      dieBody.wakeUp();
+      dieBody.wakeUp(); dieMesh.visible=true;
     }
     const steps=Math.max(1,Math.round(dt*240));
     for(let i=0;i<steps;i++) world.step(1/240);
