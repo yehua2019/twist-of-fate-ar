@@ -106,7 +106,7 @@ function ramp(px,py,pz,sx,sy,sz,rx,ry,rz){
 }
 // Clean collider set, tuned by 100-roll headless simulation (99/100 into tray):
 // ground, two steep chute floors, cavity walls, centre divider, tray containment.
-ramp(0,0.016,0.03, 0.20,0.020,0.16, 0,0,0);
+ramp(0,0.008,0.03, 0.20,0.016,0.16, 0,0,0);
 ramp(-0.075,0.05,0.03, 0.01,0.10,0.16, 0,0,0);
 ramp(0.075,0.05,0.03, 0.01,0.10,0.16, 0,0,0);
 ramp(0,0.05,0.095, 0.16,0.10,0.01, 0,0,0);
@@ -138,7 +138,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
   rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false; window._phys=false;
-  if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=0.32; o.material.depthWrite=false;} });
+  if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=true; o.material.opacity=1; o.material.depthWrite=false;} });
   msg.textContent = 'Fate is rolling…';
 };
 function topFace(){
@@ -220,7 +220,7 @@ function tick(now){
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.textContent = `Rolled a ${topFace()} — out the ${side} gateway. Fate has decided.`;
     setTimeout(() => { /* keep physics scene visible */
-      if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=0.32; o.material.transparent=false; o.material.depthWrite=true;} });
+      if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=1; o.material.transparent=false; o.material.depthWrite=true;} });
     }, 2600);
   }
 }
