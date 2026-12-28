@@ -180,14 +180,14 @@ function tick(now){
       const side=window._side||1;
       dieBody.position.set(side*0.018,0.125,-0.028);
       dieBody.velocity.set(side*0.14,-0.12,0.30);
-      dieBody.angularVelocity.set(Math.random()*16-8,Math.random()*16-8,Math.random()*16-8);
+      dieBody.angularVelocity.set(Math.random()*8-4,Math.random()*8-4,Math.random()*8-4);
       dieBody.wakeUp(); dieMesh.visible=true;
     }
     const steps=Math.max(1,Math.round(dt*240));
     for(let i=0;i<steps;i++) world.step(1/240);
     // Watchdog: nudge if wedged; final rescue drops die at gateway mouth
     const physT=(now-window._physStart)/1000;
-    if(physT>0.6 && dieBody.velocity.length()<0.08 && dieBody.position.y>0.025){
+    if(physT>0.6 && dieBody.velocity.length()<0.08 && dieBody.position.y>0.06){
       window._stuck+=dt;
       if(window._stuck>0.35 && window._nudges<3){
         const side=dieBody.position.x<0?-1:1;
