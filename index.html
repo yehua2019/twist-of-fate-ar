@@ -44,6 +44,14 @@
 <body>
 <h1 id="title">TWIST OF FATE — Yin &amp; Yang</h1>
 <p>Drag to rotate. Pick a finish, roll the die, then place the tower on your desk in AR.</p>
+<div class="menu" style="margin-top:6px;padding-bottom:14px">
+  <div class="menu-label">Choose Your Tower</div>
+  <div class="towers">
+    <button class="tower on" data-t="yin-yang" aria-label="Yin and Yang"><span class="icon">☯</span><span class="name">Yin &amp; Yang</span></button>
+    <button class="tower" data-t="water-fire" aria-label="Water and Fire"><span class="icon">🔥</span><span class="name">Water &amp; Fire</span></button>
+    <button class="tower" data-t="heaven-earth" aria-label="Heaven and Earth"><span class="icon">☁️</span><span class="name">Heaven &amp; Earth</span></button>
+  </div>
+</div>
 <div class="wrap">
   <model-viewer id="mv" src="yin-yang-bronze.glb" ios-src="yin-yang-bronze.usdz"
     ar ar-modes="webxr scene-viewer quick-look" camera-controls
@@ -51,13 +59,6 @@
   <canvas id="gl"></canvas>
 </div>
 <div class="menu">
-  <div class="menu-label">Choose Your Tower</div>
-  <div class="towers">
-    <button class="tower on" data-t="yin-yang" aria-label="Yin and Yang"><span class="icon">☯</span><span class="name">Yin &amp; Yang</span></button>
-    <button class="tower" data-t="water-fire" aria-label="Water and Fire"><span class="icon">🔥</span><span class="name">Water &amp; Fire</span></button>
-    <button class="tower" data-t="heaven-earth" aria-label="Heaven and Earth"><span class="icon">☁️</span><span class="name">Heaven &amp; Earth</span></button>
-  </div>
-  <div class="divider"></div>
   <div class="menu-label">Finish</div>
   <div class="mats" id="mats">
     <button class="mat on" data-m="bronze">Bronze</button>
