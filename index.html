@@ -64,7 +64,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
 camera.position.set(0.18, 0.22, 0.42);
 camera.lookAt(0, 0.10, -0.01);
-scene.background=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg');
+new THREE.TextureLoader().load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.environment=t;scene.background=t;});
 scene.add(new THREE.HemisphereLight(0xffe8cc, 0x443322, 2.5));
 const _wood=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg'); const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({map:_wood,roughness:0.4,metalness:0.1}));
 table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
