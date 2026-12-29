@@ -13,27 +13,27 @@
   .wrap{position:relative;max-width:640px;margin:0 auto}
   model-viewer{width:100%;height:50vh;background:radial-gradient(600px 400px at 50% 35%,#2e2117,#14100c 75%)}
   #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:none}
-  .menu{max-width:640px;margin:14px auto 6px;padding:14px 14px 16px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
+  .menu{max-width:640px;margin:10px auto 4px;padding:11px 10px 13px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
   .menu-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d9b96a;margin:2px 0 10px;text-shadow:0 1px 0 #000}
-  .towers,.mats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-  .mats{gap:10px;margin-top:4px}
+  .towers,.mats{display:flex;justify-content:center;gap:12px;flex-wrap:nowrap}
+  .mats{gap:7px;margin-top:4px}
   button{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit;color:#fff;border:3px solid rgba(20,12,4,.9);box-shadow:inset 0 2px 3px rgba(255,255,255,.75),inset 0 -10px 16px rgba(0,0,0,.35),0 6px 0 rgba(0,0,0,.55),0 10px 16px rgba(0,0,0,.45);text-shadow:0 2px 2px rgba(0,0,0,.55);transition:transform .08s,filter .15s}
   button::after{content:"";position:absolute;left:8%;right:8%;top:6%;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.08));pointer-events:none}
   button:active{transform:translateY(4px);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -8px 14px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.55)}
-  .tower{width:86px;height:86px;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-  .tower .icon{font-size:30px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));z-index:1}
-  .tower .name{font-size:10px;font-weight:700;letter-spacing:.04em;z-index:1}
+  .tower{width:64px;height:64px;flex:0 0 auto;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .tower .icon{font-size:21px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));z-index:1}
+  .tower .name{font-size:8px;white-space:nowrap;font-weight:700;letter-spacing:.04em;z-index:1}
   .tower[data-t="yin-yang"]{background:radial-gradient(circle at 32% 24%,#ffe9a8,#c9a227 45%,#7a5510 100%)}
   .tower[data-t="water-fire"]{background:radial-gradient(circle at 32% 24%,#ffd2a1,#f06423 48%,#8f1d05 100%)}
   .tower[data-t="heaven-earth"]{background:radial-gradient(circle at 32% 24%,#c8f4ff,#2e9bc6 48%,#14506e 100%)}
   .tower.on,.mat.on{outline:3px solid #ffe9a8;outline-offset:3px;filter:brightness(1.12) saturate(1.1)}
   .divider{height:2px;margin:16px 6px 12px;background:linear-gradient(90deg,transparent,#c9a227,transparent);opacity:.7}
-  .mat{border-radius:999px;padding:11px 18px;font-size:14px;font-weight:700;min-width:104px}
+  .mat{border-radius:999px;padding:9px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
   .mat[data-m="bronze"]{background:linear-gradient(180deg,#ffd98a,#c98a2e 52%,#8a5510)}
   .mat[data-m="obsidian"]{background:linear-gradient(180deg,#8d93a8,#343947 52%,#10131c)}
   .mat[data-m="jade"]{background:linear-gradient(180deg,#b8ffd2,#2fbf71 52%,#116b3a)}
   .mat[data-m="stone"]{background:linear-gradient(180deg,#f0ead8,#a79d86 52%,#665f4c)}
-  #roll{margin-top:18px;border-radius:999px;padding:15px 34px;font-size:18px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
+  #roll{margin-top:14px;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
   #msg{min-height:24px;color:#f0d48a;font-weight:700;margin-top:10px}
   a{color:#f0d48a}
 </style>
