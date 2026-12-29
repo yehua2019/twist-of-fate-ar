@@ -42,7 +42,7 @@
 </script>
 </head>
 <body>
-<h1>TWIST OF FATE — Yin &amp; Yang</h1>
+<h1 id="title">TWIST OF FATE — Yin &amp; Yang</h1>
 <p>Drag to rotate. Pick a finish, roll the die, then place the tower on your desk in AR.</p>
 <div class="wrap">
   <model-viewer id="mv" src="yin-yang-bronze.glb" ios-src="yin-yang-bronze.usdz"
@@ -110,7 +110,7 @@ function loadTower(mat){
   });
 }
 let curTower='yin-yang'; let curMat='bronze';
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{curTower=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));mv.src=`${curTower}-${curMat}.glb`;mv.setAttribute('ios-src',`${curTower}-${curMat}.usdz`);loadTower(curMat);});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{curTower=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('title').textContent='TWIST OF FATE — '+b.querySelector('.name').textContent; mv.src=`${curTower}-${curMat}.glb`;mv.setAttribute('ios-src',`${curTower}-${curMat}.usdz`);loadTower(curMat);});
 loadTower('bronze');
 function dieTexture(n){
   const c = document.createElement('canvas'); c.width = c.height = 128;
