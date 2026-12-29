@@ -107,8 +107,9 @@ const loader = new GLTFLoader();
 function loadTower(mat){
   loader.load(`${curTower}-${mat}.glb`, g => {
     if (tower) scene.remove(tower);
-    tower = g.scene; const boost={bronze:[1.25,1.02,0.72],obsidian:[2.6,2.7,3.1],jade:[0.85,1.2,0.95],stone:[1.15,1.1,1.0]}[mat]||[1,1,1];
-    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true; const m=o.material.clone(); m.flatShading=true; m.roughness=mat==='obsidian'?0.32:0.5; m.metalness=mat==='bronze'?0.55:0.15; m.envMapIntensity=0.65; if(m.color)m.color.setRGB(boost[0],boost[1],boost[2]); m.needsUpdate=true; o.material=m;}}); scene.add(tower);
+    tower = g.scene; const finishes={bronze:{color:0x9a6224,roughness:0.34,metalness:0.85},obsidian:{color:0x141a26,roughness:0.22,metalness:0.25},jade:{color:0x1e9e68,roughness:0.28,metalness:0.05},stone:{color:0x8d867a,roughness:0.72,metalness:0.0}};
+    const fin=finishes[mat]||finishes.bronze;
+    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower);
   });
 }
 let curTower='yin-yang'; let curMat='bronze';
