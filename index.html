@@ -85,17 +85,17 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
   curMat=b.dataset.m; loadTower(b.dataset.m);
 });
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true}); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true}); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12; renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
 camera.position.set(0.18, 0.22, 0.42);
 camera.lookAt(0, 0.10, -0.01);
 new THREE.TextureLoader().load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.environment=t;scene.background=t;});
-scene.add(new THREE.HemisphereLight(0xffe8cc, 0x443322, 2.5));
+scene.add(new THREE.HemisphereLight(0xffe8cc, 0x332211, 0.85));
 const _wood=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg'); const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({map:_wood,roughness:0.4,metalness:0.1}));
 table.receiveShadow=true; table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
-const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-sun.position.set(0.5,1,0.6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-0.35; sun.shadow.camera.right=0.35; sun.shadow.camera.top=0.4; sun.shadow.camera.bottom=-0.2; sun.shadow.camera.near=0.1; sun.shadow.camera.far=3; sun.shadow.bias=-0.0005; scene.add(sun);
+const sun = new THREE.DirectionalLight(0xfff1dd, 3.2);
+sun.position.set(0.5,1,0.6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-0.35; sun.shadow.camera.right=0.35; sun.shadow.camera.top=0.4; sun.shadow.camera.bottom=-0.2; sun.shadow.camera.near=0.1; sun.shadow.camera.far=3; sun.shadow.bias=-0.0005; scene.add(sun); const rim=new THREE.DirectionalLight(0xbfd9ff,1.1); rim.position.set(-0.6,0.5,-0.5); scene.add(rim);
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0,0.10,-0.01); controls.enableDamping=true; const gizmo=new TransformControls(camera,canvas); gizmo.showY=false; gizmo.addEventListener('objectChange',()=>{if(sel)sel.position.y=0.015;}); gizmo.addEventListener('dragging-changed',e=>controls.enabled=!e.value); scene.add(gizmo); window._gizmo=gizmo;
 window._handles=[]; let sel=null;
@@ -107,7 +107,8 @@ const loader = new GLTFLoader();
 function loadTower(mat){
   loader.load(`${curTower}-${mat}.glb`, g => {
     if (tower) scene.remove(tower);
-    tower = g.scene; tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}}); scene.add(tower);
+    tower = g.scene; const boost={bronze:[1.25,1.02,0.72],obsidian:[2.6,2.7,3.1],jade:[0.85,1.2,0.95],stone:[1.15,1.1,1.0]}[mat]||[1,1,1];
+    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true; const m=o.material.clone(); m.flatShading=true; m.roughness=mat==='obsidian'?0.32:0.5; m.metalness=mat==='bronze'?0.55:0.15; m.envMapIntensity=0.65; if(m.color)m.color.setRGB(boost[0],boost[1],boost[2]); m.needsUpdate=true; o.material=m;}}); scene.add(tower);
   });
 }
 let curTower='yin-yang'; let curMat='bronze';
