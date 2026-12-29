@@ -66,7 +66,7 @@ camera.position.set(0.18, 0.22, 0.42);
 camera.lookAt(0, 0.10, -0.01);
 scene.background=new THREE.Color(0x3a2a1e);
 scene.add(new THREE.HemisphereLight(0xffe8cc, 0x443322, 2.5));
-const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({color:0x6b4423,roughness:0.9}));
+const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({color:0x6b4423,roughness:0.4,metalness:0.1}));
 table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(0.5, 1, 0.6); scene.add(sun);
