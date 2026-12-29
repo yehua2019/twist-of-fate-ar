@@ -67,7 +67,7 @@ camera.lookAt(0, 0.10, -0.01);
 new THREE.TextureLoader().load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.environment=t;scene.background=t;});
 scene.add(new THREE.HemisphereLight(0xffe8cc, 0x443322, 2.5));
 const _wood=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg'); const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({map:_wood,roughness:0.4,metalness:0.1}));
-table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
+table.receiveShadow=true; table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(0.5, 1, 0.6); scene.add(sun);
 const controls = new OrbitControls(camera, canvas);
