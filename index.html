@@ -59,7 +59,7 @@ document.querySelectorAll('#mats button').forEach(b => b.onclick = () => {
   curMat=b.dataset.m; loadTower(b.dataset.m);
 });
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true}); renderer.shadowMap.enabled=true;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
 camera.position.set(0.18, 0.22, 0.42);
