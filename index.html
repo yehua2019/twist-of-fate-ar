@@ -69,7 +69,7 @@ scene.add(new THREE.HemisphereLight(0xffe8cc, 0x443322, 2.5));
 const _wood=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg'); const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({map:_wood,roughness:0.4,metalness:0.1}));
 table.receiveShadow=true; table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
-sun.position.set(0.5, 1, 0.6); scene.add(sun);
+sun.position.set(0.5,1,0.6); sun.castShadow=true; scene.add(sun);
 const controls = new OrbitControls(camera, canvas);
 controls.target.set(0,0.10,-0.01); controls.enableDamping=true; const gizmo=new TransformControls(camera,canvas); gizmo.showY=false; gizmo.addEventListener('objectChange',()=>{if(sel)sel.position.y=0.015;}); gizmo.addEventListener('dragging-changed',e=>controls.enabled=!e.value); scene.add(gizmo); window._gizmo=gizmo;
 window._handles=[]; let sel=null;
