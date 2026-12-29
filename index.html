@@ -47,9 +47,9 @@
 <div class="menu" style="margin-top:6px;padding-bottom:14px">
   <div class="menu-label">Choose Your Tower</div>
   <div class="towers">
-    <button class="tower on" data-t="yin-yang" aria-label="Yin and Yang"><span class="icon">☯</span><span class="name">Yin &amp; Yang</span></button>
-    <button class="tower" data-t="water-fire" aria-label="Water and Fire"><span class="icon">🔥</span><span class="name">Water &amp; Fire</span></button>
-    <button class="tower" data-t="heaven-earth" aria-label="Heaven and Earth"><span class="icon">☁️</span><span class="name">Heaven &amp; Earth</span></button>
+    <button class="tower on" data-t="yin-yang" data-goatcounter-click="tower-yin-yang" aria-label="Yin and Yang"><span class="icon">☯</span><span class="name">Yin &amp; Yang</span></button>
+    <button class="tower" data-t="water-fire" data-goatcounter-click="tower-water-fire" aria-label="Water and Fire"><span class="icon">🔥</span><span class="name">Water &amp; Fire</span></button>
+    <button class="tower" data-t="heaven-earth" data-goatcounter-click="tower-heaven-earth" aria-label="Heaven and Earth"><span class="icon">☁️</span><span class="name">Heaven &amp; Earth</span></button>
   </div>
 </div>
 <div class="wrap">
@@ -66,10 +66,10 @@
     <button class="mat" data-m="jade">Jade</button>
     <button class="mat" data-m="stone">Stone</button>
   </div>
-  <button id="roll">🎲 Roll the die</button>
+  <button id="roll" data-goatcounter-click="roll">🎲 Roll the die</button>
   <div id="msg"></div>
 </div>
-<p><a href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths">Follow TWIST OF FATE on Kickstarter</a></p>
+<p><a data-goatcounter-click="kickstarter-link" href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths">Follow TWIST OF FATE on Kickstarter</a></p>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -272,5 +272,6 @@ function tick(now){
 }
 requestAnimationFrame(tick);
 </script>
+<script data-goatcounter="https://3dsculptnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
