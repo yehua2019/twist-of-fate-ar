@@ -4,10 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>TWIST OF FATE — Yin & Yang Dice Tower in AR</title>
+<script>
+/* Compatibility shim (hypothesis test, v185): model-viewer 4.0.0 enables iOS
+   Quick Look only for whitelisted UA tokens (CriOS/EdgiOS/FxiOS/GSA/
+   DuckDuckGo) when webkit.messageHandlers exists. Brave iOS is not listed,
+   so canActivateAR=false there even though Brave can open Quick Look.
+   Append a CriOS token for Brave-on-iOS only, before model-viewer loads,
+   so it enables Quick Look mode like Chrome iOS. Other browsers untouched. */
+(function(){try{
+  var ua=navigator.userAgent;
+  if(/iPhone|iPad|iPod/.test(ua)&&/Brave\//.test(ua)&&!/CriOS\//.test(ua)){
+    Object.defineProperty(navigator,'userAgent',{get:function(){return ua+' CriOS/120.0.0.0';}});
+  }
+}catch(e){}})();
+</script>
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 <style>
   *{box-sizing:border-box}
-  html{overscroll-behavior:none} body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;padding-bottom:env(safe-area-inset-bottom);margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 50% -10%,#4a2c14,#17100a 60%,#0d0906);color:#f3e5c3;text-align:center;display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh}
+  html{overscroll-behavior:none;background:#17100a;height:100%} body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);margin:0;font-family:Georgia,'Times New Roman',serif;background:#17100a radial-gradient(1200px 600px at 50% -10%,#4a2c14,#17100a 60%,#0d0906) fixed;color:#f3e5c3;text-align:center;display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;width:100%}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;background:#17100a radial-gradient(1200px 600px at 50% -10%,#4a2c14,#17100a 60%,#0d0906)}
   body>*{flex:0 0 auto;width:min(640px,100%)}
   h1{font-size:18px;letter-spacing:.06em;margin:8px 8px 2px;color:#f0d48a;text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,39,.35)}
   p{color:#cbb98f;margin:2px 16px 6px;font-size:12.5px}
@@ -206,7 +221,7 @@ setTimeout(checkArFallback, 2500);
 arFallback.onclick = async () => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if (isIOS) {
-    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=184';
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=185';
     try { await navigator.clipboard.writeText(url); msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.'; }
     catch(err){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
     return;
