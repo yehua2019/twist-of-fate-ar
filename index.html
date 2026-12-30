@@ -11,8 +11,9 @@
   h1{font-size:21px;letter-spacing:.06em;margin:16px 8px 4px;color:#f0d48a;text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,39,.35)}
   p{color:#cbb98f;margin:4px 16px 12px;font-size:14px}
   .wrap{position:relative;max-width:640px;margin:0 auto}
-  model-viewer{width:100%;height:50vh;background:radial-gradient(600px 400px at 50% 35%,#2e2117,#14100c 75%)}
-  #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:none}
+  model-viewer{width:100%;height:50vh;height:50dvh;background:radial-gradient(600px 400px at 50% 35%,#2e2117,#14100c 75%);touch-action:pan-y pinch-zoom}
+  #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom !important;display:none}
+  #arBtn{position:absolute;right:10px;bottom:10px;z-index:5;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:800;letter-spacing:.02em;background:linear-gradient(180deg,#9be7ff,#1e9bc6 52%,#0d4d6e)}
   .menu{max-width:640px;margin:10px auto 4px;padding:11px 10px 13px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
   .menu-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d9b96a;margin:2px 0 10px;text-shadow:0 1px 0 #000}
   .towers,.mats{display:flex;justify-content:center;gap:12px;flex-wrap:nowrap}
@@ -37,6 +38,22 @@
   #roll{margin-top:14px;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
   #msg{min-height:24px;color:#f0d48a;font-weight:700;margin-top:10px}
   a{color:#f0d48a}
+  @media (max-width:640px){
+    h1{font-size:17px;margin:8px 6px 2px}
+    p{font-size:12px;margin:2px 10px 6px}
+    .menu{margin:6px 6px 2px;padding:8px 8px 10px;border-radius:18px}
+    .menu-label{font-size:10px;margin:0 0 6px}
+    .towers{gap:10px}
+    .tower{width:52px;height:52px}
+    .tower .icon{font-size:17px}
+    .tower .name{font-size:7px}
+    model-viewer{height:40vh;height:40dvh}
+    .mats{gap:5px}
+    .mat{padding:7px 8px;font-size:11px}
+    #roll{margin-top:10px;padding:10px 24px;font-size:15px}
+    #msg{min-height:18px;margin-top:6px;font-size:13px}
+    #arBtn{padding:10px 16px;font-size:14px}
+  }
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/","cannon-es":"https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"}}
@@ -58,6 +75,7 @@
     ar ar-modes="webxr scene-viewer quick-look" camera-controls
     shadow-intensity="1" alt="Yin and Yang dice tower"></model-viewer>
   <canvas id="gl"></canvas>
+  <button id="arBtn" data-goatcounter-click="ar-button" aria-label="View in AR">📱 View in AR</button>
 </div>
 <div class="menu">
   <div class="menu-label">Finish</div>
@@ -174,6 +192,16 @@ dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
 world.addBody(dieBody);
 let rolling = false, rollStart = 0;
 const msg = document.getElementById('msg');
+document.getElementById('arBtn').onclick = async () => {
+  // If the dice-roll canvas is showing, restore model-viewer first so AR can launch.
+  if (canvas.style.display === 'block') { canvas.style.display = 'none'; mv.style.visibility = 'visible'; }
+  try {
+    if (typeof mv.activateAR !== 'function' || mv.canActivateAR === false) throw new Error('AR unavailable');
+    await mv.activateAR();
+  } catch (e) {
+    msg.textContent = 'AR works on a phone — open this page on your iPhone/Android.';
+  }
+};
 document.getElementById('roll').onclick = () => {
   mv.style.visibility = 'hidden';
   canvas.style.display = 'block';
