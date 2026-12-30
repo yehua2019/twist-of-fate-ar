@@ -128,9 +128,9 @@ function loadTower(mat){
   loader.load(`${key}.glb`, g => {
     if (key!==`${curTower}-${curMat}`) { g.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();}}); return; }
     if (tower) { scene.remove(tower); tower.traverse(o=>{if(o.isMesh){o.geometry.dispose(); if(o.material)o.material.dispose();}}); }
-    tower = g.scene; const finishes={bronze:{color:0x9a6224,roughness:0.34,metalness:0.85},obsidian:{color:0x27334a,roughness:0.3,metalness:0.25},jade:{color:0x1e9e68,roughness:0.28,metalness:0.05},stone:{color:0x8d867a,roughness:0.72,metalness:0.0}};
+    tower = g.scene; const finishes={bronze:{color:0xd09a4a,roughness:0.38,metalness:0.65,env:1.25},obsidian:{color:0x46536e,roughness:0.34,metalness:0.15,env:1.3},jade:{color:0x1e9e68,roughness:0.28,metalness:0.05},stone:{color:0x8d867a,roughness:0.72,metalness:0.0}};
     const fin=finishes[mat]||finishes.bronze;
-    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=mat==='painted'?new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.5,metalness:0,flatShading:false,envMapIntensity:0.55,clearcoat:0.25,clearcoatRoughness:0.35}):new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower); if(canvas.style.display!=='block'){canvas.style.display='block'; mv.style.display='none'; resize();} renderer.shadowMap.needsUpdate=true; requestRender();
+    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=mat==='painted'?new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.5,metalness:0,flatShading:false,envMapIntensity:0.55,clearcoat:0.25,clearcoatRoughness:0.35}):new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:fin.env||0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower); if(canvas.style.display!=='block'){canvas.style.display='block'; mv.style.display='none'; resize();} renderer.shadowMap.needsUpdate=true; requestRender();
   });
 }
 let curTower='yin-yang'; let curMat='bronze';
@@ -195,7 +195,17 @@ let rolling = false, rollStart = 0;
 const msg = document.getElementById('msg');
 document.getElementById('arBtn').onclick = async (ev) => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if (isIOS) return; // native Quick Look via rel=ar anchor; works in Safari and in-app browsers
+  if (isIOS) {
+    // Quick Look via rel=ar only launches in Safari; Brave/Chrome/in-app browsers download the USDZ instead.
+    const a=document.createElement('a');
+    if (a.relList && a.relList.supports && a.relList.supports('ar')) return; // Safari: native Quick Look, unchanged
+    ev.preventDefault(); // no download prompt
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=181';
+    msg.textContent='AR on iPhone opens in Safari — copying the link…';
+    try { await navigator.clipboard.writeText(url); msg.textContent='Link copied — open Safari and paste it, then tap the cube icon for AR.'; }
+    catch(e){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
+    return;
+  }
   ev.preventDefault();
   const failMsg=/Android/.test(ua)?'AR needs Chrome on Android — open this page in Chrome to place the tower on your desk.':'AR works on a phone — open this page on your iPhone/Android.';
   // model-viewer is display:none while the three.js view runs (saves GPU/heat); restore it for AR.
