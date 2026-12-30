@@ -23,7 +23,7 @@
   *{box-sizing:border-box}
   html{overscroll-behavior:none;background:#17100a;height:100%} body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);margin:0;font-family:Georgia,'Times New Roman',serif;background:#17100a radial-gradient(1200px 600px at 50% -10%,#4a2c14,#17100a 60%,#0d0906) fixed;color:#f3e5c3;text-align:center;display:flex;flex-direction:column;align-items:center;height:100vh;height:100dvh;width:100%}
   body>*{flex:0 0 auto;width:min(640px,100%)}
-  h1{font-size:16px;letter-spacing:.05em;margin:6px 10px 0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f0d48a;text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,39,.35)}
+  h1{font-size:14px;letter-spacing:.05em;margin:6px 10px 0;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f0d48a;text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,39,.35)}
   p{color:#cbb98f;margin:2px 14px 4px;font-size:11.5px;line-height:1.3}
   body>p:last-of-type{margin:3px 10px 5px;font-size:11px}
   .wrap{position:relative;flex:1 1 auto;min-height:0;margin:0 auto}
@@ -34,7 +34,7 @@
   #arBtn img,#arFallback img{width:22px;height:22px;opacity:.95;pointer-events:none}
   #arBtn{z-index:7}
   #arFallback{display:none;z-index:6}
-  .menu{margin:4px auto 2px;padding:8px 10px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:1px solid rgba(201,162,39,.55);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,225,160,.28),0 8px 20px rgba(0,0,0,.45)}
+  .menu{margin:3px auto 2px;padding:5px 8px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:1px solid rgba(201,162,39,.55);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,225,160,.28),0 8px 20px rgba(0,0,0,.45)}
   .menu>.menu-label:first-child{margin-top:0}
   .menu-label{font-size:8.5px;letter-spacing:.3em;text-transform:uppercase;color:#c9a95e;margin:6px 0 4px;text-shadow:0 1px 0 #000}
   .towers,.mats{display:flex;justify-content:center;gap:10px;flex-wrap:nowrap}
@@ -51,7 +51,7 @@
   .tower.on,.mat.on{outline:2px solid #ffe9a8;outline-offset:2px;filter:brightness(1.12) saturate(1.1)}
   .cats{display:flex;justify-content:center;gap:6px;margin:0 0 5px}
   .cat{height:22px;border-radius:999px;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(180deg,#ffe27a,#c98a2e 55%,#8a5510)}
-  .vols{background:transparent;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:3px 10px 5px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start;scroll-snap-type:x proximity}
+  .vols{background:transparent;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 10px 3px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start;scroll-snap-type:x proximity}
   .vols::-webkit-scrollbar{display:none}
   .vol{flex:0 0 auto;height:26px;scroll-snap-align:start;border-radius:999px;padding:0 12px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#5a3a1a,#33200e 55%,#1e1206);color:#dcc084}
   .vol.on{outline:2px solid #ffe9a8;outline-offset:1px;background:linear-gradient(180deg,#ffe27a,#c98a2e 55%,#8a5510);color:#fff}
@@ -59,14 +59,14 @@
   .vol.live .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2a1a;box-shadow:0 0 6px #ff2a1a,0 0 0 2px rgba(255,255,255,.85);margin-right:5px;vertical-align:1px}
   .vol.past{opacity:.82}
   .vol-sep{flex:0 0 auto;align-self:center;width:1px;height:18px;background:linear-gradient(180deg,transparent,#c9a227,transparent);opacity:.75}
-  #countdown{width:min(628px,calc(100% - 12px));margin:6px 6px 0;padding:5px 10px;border-radius:999px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffe9b8;background:linear-gradient(180deg,rgba(120,20,8,.85),rgba(60,10,4,.9));border:1px solid rgba(255,170,60,.55);box-shadow:0 2px 10px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #countdown{width:min(628px,calc(100% - 12px));margin:4px 6px 0;padding:4px 10px;border-radius:999px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffe9b8;background:linear-gradient(180deg,rgba(120,20,8,.85),rgba(60,10,4,.9));border:1px solid rgba(255,170,60,.55);box-shadow:0 2px 10px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #countdown .cd-num{color:#fff;font-variant-numeric:tabular-nums}
   .vol-legend{display:flex;justify-content:space-between;align-items:center;margin:1px 2px 0;font-size:8px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
   .vol-legend .lg-live{color:#ffb03a}
   .vol-legend .lg-past{color:#9a855c}
-  .models{background:transparent;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:3px 10px 5px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .models{background:transparent;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:2px 10px 2px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
   .models::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 122px;width:122px;height:38px;scroll-snap-align:start;border-radius:11px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(180deg,#7a4a1e,#4a2c14 55%,#2c1a0c)}
+  .chip{flex:0 0 122px;width:122px;height:30px;scroll-snap-align:start;border-radius:11px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(180deg,#7a4a1e,#4a2c14 55%,#2c1a0c)}
   .chip .cname{max-width:100%;font-size:10.5px;line-height:1.15;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
   .chip .cproj{max-width:100%;font-size:7.5px;line-height:1.1;letter-spacing:.1em;text-transform:uppercase;color:#dcc084;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
   .chip.on{outline:2px solid #ffe9a8;outline-offset:1px;filter:brightness(1.18) saturate(1.1)}
@@ -82,8 +82,8 @@
   .mat[data-m="jade"]{background:linear-gradient(180deg,#b8ffd2,#2fbf71 52%,#116b3a)}
   .mat[data-m="stone"]{background:linear-gradient(180deg,#f0ead8,#a79d86 52%,#665f4c)}
   .mat[data-m="painted"]{background:linear-gradient(90deg,#14506e,#2e9bc6 38%,#7fd4ff 48%,#ffb03a 56%,#e33d12 82%,#8f1d05)}
-  #roll{margin-top:7px;height:36px;border-radius:999px;padding:0 26px;font-size:13.5px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
-  #msg{min-height:15px;color:#f0d48a;font-weight:700;margin-top:4px;font-size:12.5px;line-height:1.2}
+  #roll{margin-top:5px;height:32px;border-radius:999px;padding:0 26px;font-size:13.5px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
+  #msg{min-height:0;color:#f0d48a;font-weight:700;margin-top:2px;font-size:12.5px;line-height:1.2}
   #settle{position:fixed;inset:0;width:100% !important;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none !important;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.18),rgba(0,0,0,.45) 75%)}
   #settle *{pointer-events:none !important}
   #settle.show{display:flex}
@@ -99,11 +99,11 @@
   .ks-cta:active{transform:translateY(2px);filter:brightness(1.08)}
   .ks-cta .livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff2a1a;box-shadow:0 0 8px #ff2a1a,0 0 0 2px rgba(255,255,255,.9);flex:0 0 auto}
   @media (max-width:640px){
-    h1{font-size:14.5px;margin:5px 8px 0}
+    h1{font-size:13px;margin:4px 8px 0}
     p{font-size:10.5px;margin:1px 12px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-    .menu{margin:3px 6px 2px;padding:7px 9px;border-radius:13px;width:calc(100% - 12px)}
+    .menu{margin:2px 6px 2px;padding:5px 8px;border-radius:13px;width:calc(100% - 12px)}
     .menu-label{font-size:8px;margin:5px 0 3px}
-    .chip{flex-basis:116px;width:116px;height:36px}
+    .chip{flex-basis:116px;width:116px;height:30px}
     .vols,.models{margin:0 -9px;padding-left:9px;padding-right:9px}
     .towers{gap:10px}
     .tower{width:46px;height:46px}
@@ -112,7 +112,7 @@
     .mats{gap:5px}
     .mat{padding:0 10px;font-size:10.5px}
     #roll{margin-top:6px;padding:0 24px;font-size:13px}
-    #msg{min-height:15px;margin-top:4px;font-size:12.5px}
+    #msg{min-height:0;margin-top:2px;font-size:12.5px}
     #arBtn,#arFallback{width:40px;height:40px;right:8px;bottom:8px}
   }
 </style>
@@ -121,14 +121,11 @@
 </script>
 </head>
 <body>
-<div id="countdown" role="timer">🔴 TWIST OF FATE — Launching soon on Kickstarter · Follow to be notified</div>
+<div id="countdown" role="timer">🟠 Launching soon · Follow</div>
 <h1 id="title">TWIST OF FATE — Yin &amp; Yang</h1>
-<p>Drag to rotate. Pick a finish, roll the die, then place the tower on your desk in AR.</p>
+<p>Drag to rotate · Tap cube for AR</p>
 <div class="menu">
-  <div class="cats"><button class="cat on" data-cat="dice-towers">🎲 Dice Towers</button></div>
-  <div class="vol-legend"><span class="lg-live">🟠 Upcoming Project</span><span class="lg-past">Past Projects · Vol.1–7 →</span></div>
   <div class="vols" id="vols"></div>
-  <div class="menu-label">Choose Your Tower</div>
   <div class="models" id="models"></div>
 </div>
 <div class="wrap">
@@ -141,7 +138,6 @@
   <button id="arFallback" data-goatcounter-click="ar-button" aria-label="View in AR" title="View in AR"><img alt="View in AR" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M12 2.5 21 7.5v9l-9 5-9-5v-9z'/%3E%3Cpath d='M3 7.5l9 5 9-5M12 12.5v9'/%3E%3C/svg%3E"></button>
 </div>
 <div class="menu">
-  <div class="menu-label">Finish</div>
   <div class="mats" id="mats">
     <button class="mat on" data-m="bronze">Bronze</button>
     <button class="mat" data-m="obsidian">Obsidian</button>
@@ -161,13 +157,13 @@ const LAUNCH_AT='2027-01-01T08:00:00+13:00', END_AT=null;
 (function(){
   var el=document.getElementById('countdown'); if(!el) return;
   function fmt(ms){var s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),ss=s%60;
-    return d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(ss).padStart(2,'0')+'s';}
+    return d+'d '+h+'h '+m+'m';}
   function tick(){
     var now=Date.now(), launch=LAUNCH_AT?Date.parse(LAUNCH_AT):null, end=END_AT?Date.parse(END_AT):null;
-    if(launch && now<launch){ el.innerHTML='🟠 TWIST OF FATE launches in <span class="cd-num">'+fmt(launch-now)+'</span> · Follow on Kickstarter'; }
-    else if(launch && (!end || now<end)){ el.innerHTML='🔴 TWIST OF FATE is LIVE NOW'+(end?' — ends in <span class="cd-num">'+fmt(end-now)+'</span>':' on Kickstarter'); }
-    else if(end && now>=end){ el.innerHTML='TWIST OF FATE — campaign ended · Thank you, backers!'; }
-    else { el.innerHTML='🔴 TWIST OF FATE — Launching soon on Kickstarter · Follow to be notified'; }
+    if(launch && now<launch){ el.innerHTML='🟠 Launches in <span class="cd-num">'+fmt(launch-now)+'</span> · Follow'; }
+    else if(launch && (!end || now<end)){ el.innerHTML='🔴 LIVE NOW'+(end?' — ends in <span class="cd-num">'+fmt(end-now)+'</span>':' on Kickstarter'); }
+    else if(end && now>=end){ el.innerHTML='Campaign ended · Thank you, backers!'; }
+    else { el.innerHTML='🟠 Launching soon · Follow'; }
   }
   tick(); setInterval(tick,1000);
 })();
@@ -194,7 +190,7 @@ const mv = document.getElementById('mv');
 // Model catalogue: category -> models. Add future categories (Cup Holders etc.)
 // as new entries; roll:true only for TWIST OF FATE towers with calibrated paths.
 const VOLUMES=[
- {id:'twist',label:'Twist of Fate · Coming Soon',live:true},
+ {id:'twist',label:'Twist of Fate · Soon',live:true},
  {id:'vol1',label:'Vol.1 · Stone Tower'},
  {id:'vol2',label:'Vol.2 · Titans & Terrors'},
  {id:'vol3',label:'Vol.3 · Beastly Roll'},
@@ -282,7 +278,7 @@ function renderChips(){
   MODELS.filter(m=>m.vol===curVol).forEach(m=>{
     const b=document.createElement('button'); b.className='chip'+(m===curModel?' on':''); b.dataset.t=m.slug;
     b.setAttribute('data-goatcounter-click','model-'+m.slug); b.setAttribute('aria-label',m.name);
-    b.innerHTML=`<span class="cname">${m.name}</span><span class="cproj">${m.project}</span>`;
+    b.innerHTML=`<span class="cname">${m.name}</span>`;
     b.onclick=()=>selectModel(m,b); modelsEl.appendChild(b);
   });
 }
@@ -409,7 +405,7 @@ const arCheckTimer=setInterval(()=>{ checkArFallback(); if (mv.canActivateAR || 
 arFallback.onclick = async () => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if (isIOS) {
-    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=214';
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=215';
     try { await navigator.clipboard.writeText(url); msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.'; }
     catch(err){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
     return;
