@@ -8,51 +8,54 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 600px at 50% -10%,#4a2c14,#17100a 60%,#0d0906);color:#f3e5c3;text-align:center;min-height:100vh}
-  h1{font-size:21px;letter-spacing:.06em;margin:16px 8px 4px;color:#f0d48a;text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,39,.35)}
-  p{color:#cbb98f;margin:4px 16px 12px;font-size:14px}
+  h1{font-size:18px;letter-spacing:.06em;margin:8px 8px 2px;color:#f0d48a;text-shadow:0 2px 0 #000,0 0 18px rgba(201,162,39,.35)}
+  p{color:#cbb98f;margin:2px 16px 6px;font-size:12.5px}
   .wrap{position:relative;max-width:640px;margin:0 auto}
-  model-viewer{width:100%;height:50vh;height:50dvh;background:radial-gradient(600px 400px at 50% 35%,#2e2117,#14100c 75%);touch-action:pan-y pinch-zoom}
+  model-viewer{width:100%;height:52vh;height:52dvh;background:radial-gradient(600px 400px at 50% 35%,#2e2117,#14100c 75%);touch-action:pan-y pinch-zoom}
   #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom !important;display:none}
-  #arBtn{position:absolute;right:10px;bottom:10px;z-index:5;border-radius:999px;padding:11px 18px;font-size:15px;font-weight:800;letter-spacing:.02em;background:linear-gradient(180deg,#9be7ff,#1e9bc6 52%,#0d4d6e)}
-  .menu{max-width:640px;margin:10px auto 4px;padding:11px 10px 13px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
-  .menu-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d9b96a;margin:2px 0 10px;text-shadow:0 1px 0 #000}
-  .towers,.mats{display:flex;justify-content:center;gap:12px;flex-wrap:nowrap}
+  .wrap{height:52vh;height:52dvh}
+  #arBtn{position:absolute;right:10px;bottom:10px;z-index:5;width:42px;height:42px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(24,20,16,.45);border:1px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #arBtn::after{display:none}
+  #arBtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;opacity:.95}
+  .menu{max-width:640px;margin:6px auto 2px;padding:7px 10px 9px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
+  .menu-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d9b96a;margin:0 0 5px;text-shadow:0 1px 0 #000}
+  .towers,.mats{display:flex;justify-content:center;gap:10px;flex-wrap:nowrap}
   .mats{gap:6px;margin-top:4px}
   button{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit;color:#fff;border:3px solid rgba(20,12,4,.9);box-shadow:inset 0 2px 3px rgba(255,255,255,.75),inset 0 -10px 16px rgba(0,0,0,.35),0 6px 0 rgba(0,0,0,.55),0 10px 16px rgba(0,0,0,.45);text-shadow:0 2px 2px rgba(0,0,0,.55);transition:transform .08s,filter .15s}
   button::after{content:"";position:absolute;left:8%;right:8%;top:6%;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.08));pointer-events:none}
   button:active{transform:translateY(4px);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -8px 14px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.55)}
-  .tower{width:64px;height:64px;flex:0 0 auto;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-  .tower .icon{font-size:21px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));z-index:1}
+  .tower{width:54px;height:54px;flex:0 0 auto;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .tower .icon{font-size:17px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));z-index:1}
   .tower .name{font-size:8px;white-space:nowrap;font-weight:700;letter-spacing:.04em;z-index:1}
   .tower[data-t="yin-yang"]{background:radial-gradient(circle at 32% 24%,#ffe9a8,#c9a227 45%,#7a5510 100%)}
   .tower[data-t="water-fire"]{background:radial-gradient(circle at 32% 24%,#ffd2a1,#f06423 48%,#8f1d05 100%)}
   .tower[data-t="heaven-earth"]{background:radial-gradient(circle at 32% 24%,#c8f4ff,#2e9bc6 48%,#14506e 100%)}
   .tower.on,.mat.on{outline:3px solid #ffe9a8;outline-offset:3px;filter:brightness(1.12) saturate(1.1)}
   .divider{height:2px;margin:16px 6px 12px;background:linear-gradient(90deg,transparent,#c9a227,transparent);opacity:.7}
-  .mat{border-radius:999px;padding:8px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .mat{border-radius:999px;padding:6px 9px;font-size:11px;font-weight:700;white-space:nowrap}
   .mat[data-m="bronze"]{background:linear-gradient(180deg,#ffd98a,#c98a2e 52%,#8a5510)}
   .mat[data-m="obsidian"]{background:linear-gradient(180deg,#8d93a8,#343947 52%,#10131c)}
   .mat[data-m="jade"]{background:linear-gradient(180deg,#b8ffd2,#2fbf71 52%,#116b3a)}
   .mat[data-m="stone"]{background:linear-gradient(180deg,#f0ead8,#a79d86 52%,#665f4c)}
   .mat[data-m="painted"]{background:linear-gradient(90deg,#14506e,#2e9bc6 38%,#7fd4ff 48%,#ffb03a 56%,#e33d12 82%,#8f1d05)}
-  #roll{margin-top:14px;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
-  #msg{min-height:24px;color:#f0d48a;font-weight:700;margin-top:10px}
+  #roll{margin-top:8px;border-radius:999px;padding:9px 24px;font-size:14px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
+  #msg{min-height:16px;color:#f0d48a;font-weight:700;margin-top:5px;font-size:13px}
   a{color:#f0d48a}
   @media (max-width:640px){
-    h1{font-size:17px;margin:8px 6px 2px}
-    p{font-size:12px;margin:2px 10px 6px}
-    .menu{margin:6px 6px 2px;padding:8px 8px 10px;border-radius:18px}
-    .menu-label{font-size:10px;margin:0 0 6px}
+    h1{font-size:15px;margin:6px 6px 1px}
+    p{font-size:11px;margin:1px 10px 4px}
+    .menu{margin:4px 6px 2px;padding:6px 8px 8px;border-radius:14px}
+    .menu-label{font-size:9px;margin:0 0 4px}
     .towers{gap:10px}
-    .tower{width:52px;height:52px}
-    .tower .icon{font-size:17px}
-    .tower .name{font-size:7px}
-    model-viewer{height:40vh;height:40dvh}
+    .tower{width:46px;height:46px}
+    .tower .icon{font-size:15px}
+    .tower .name{font-size:6.5px}
+    model-viewer,.wrap{height:46vh;height:46dvh}
     .mats{gap:5px}
-    .mat{padding:7px 8px;font-size:11px}
-    #roll{margin-top:10px;padding:10px 24px;font-size:15px}
-    #msg{min-height:18px;margin-top:6px;font-size:13px}
-    #arBtn{padding:10px 16px;font-size:14px}
+    .mat{padding:6px 8px;font-size:10.5px}
+    #roll{margin-top:7px;padding:8px 22px;font-size:13.5px}
+    #msg{min-height:15px;margin-top:4px;font-size:12.5px}
+    #arBtn{width:40px;height:40px;right:8px;bottom:8px}
   }
 </style>
 <script type="importmap">
@@ -62,7 +65,7 @@
 <body>
 <h1 id="title">TWIST OF FATE — Yin &amp; Yang</h1>
 <p>Drag to rotate. Pick a finish, roll the die, then place the tower on your desk in AR.</p>
-<div class="menu" style="margin-top:6px;padding-bottom:14px">
+<div class="menu" style="margin-top:4px;padding-bottom:8px">
   <div class="menu-label">Choose Your Tower</div>
   <div class="towers">
     <button class="tower on" data-t="yin-yang" data-goatcounter-click="tower-yin-yang" aria-label="Yin and Yang"><span class="icon">☯</span><span class="name">Yin &amp; Yang</span></button>
@@ -75,7 +78,7 @@
     ar ar-modes="webxr scene-viewer quick-look" camera-controls
     shadow-intensity="1" alt="Yin and Yang dice tower"></model-viewer>
   <canvas id="gl"></canvas>
-  <button id="arBtn" data-goatcounter-click="ar-button" aria-label="View in AR">📱 View in AR</button>
+  <button id="arBtn" data-goatcounter-click="ar-button" aria-label="View in AR" title="View in AR"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 21 7.5v9l-9 5-9-5v-9z"/><path d="M3 7.5l9 5 9-5M12 12.5v9"/></svg></button>
 </div>
 <div class="menu">
   <div class="menu-label">Finish</div>
@@ -95,7 +98,6 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as CANNON from 'cannon-es';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { TransformControls } from 'three/addons/controls/TransformControls.js';
 const mv = document.getElementById('mv');
 document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
   document.querySelectorAll('[data-m]').forEach(x => x.classList.remove('on'));
@@ -105,31 +107,29 @@ document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
   curMat=b.dataset.m; loadTower(b.dataset.m);
 });
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true}); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12; renderer.outputColorSpace=THREE.SRGBColorSpace;
+const renderer = new THREE.WebGLRenderer({canvas, alpha:false, antialias:true}); renderer.shadowMap.enabled=true; renderer.shadowMap.autoUpdate=false; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.12; renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.01, 10);
 camera.position.set(0.18, 0.22, 0.42);
 camera.lookAt(0, 0.10, -0.01);
-new THREE.TextureLoader().load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.environment=t;scene.background=t;});
+new THREE.TextureLoader().load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;scene.environment=t;scene.background=t;requestRender();});
 scene.add(new THREE.HemisphereLight(0xffe8cc, 0x332211, 0.85));
-const _wood=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg'); const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({map:_wood,roughness:0.4,metalness:0.1}));
+const _wood=new THREE.TextureLoader().load('https://threejs.org/examples/textures/hardwood2_diffuse.jpg',()=>requestRender()); _wood.colorSpace=THREE.SRGBColorSpace; const table=new THREE.Mesh(new THREE.CircleGeometry(0.6,48),new THREE.MeshStandardMaterial({map:_wood,roughness:0.4,metalness:0.1}));
 table.receiveShadow=true; table.rotation.x=-Math.PI/2; table.position.y=-0.001; scene.add(table);
 const sun = new THREE.DirectionalLight(0xfff1dd, 3.2);
-sun.position.set(0.5,1,0.6); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-0.35; sun.shadow.camera.right=0.35; sun.shadow.camera.top=0.4; sun.shadow.camera.bottom=-0.2; sun.shadow.camera.near=0.1; sun.shadow.camera.far=3; sun.shadow.bias=-0.0005; scene.add(sun); const rim=new THREE.DirectionalLight(0xbfd9ff,1.1); rim.position.set(-0.6,0.5,-0.5); scene.add(rim);
+sun.position.set(0.5,1,0.6); sun.castShadow=true; sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.left=-0.35; sun.shadow.camera.right=0.35; sun.shadow.camera.top=0.4; sun.shadow.camera.bottom=-0.2; sun.shadow.camera.near=0.1; sun.shadow.camera.far=3; sun.shadow.bias=-0.0005; scene.add(sun); const rim=new THREE.DirectionalLight(0xbfd9ff,1.1); rim.position.set(-0.6,0.5,-0.5); scene.add(rim);
 const controls = new OrbitControls(camera, canvas);
-controls.target.set(0,0.10,-0.01); controls.enableDamping=true; const gizmo=new TransformControls(camera,canvas); gizmo.showY=false; gizmo.addEventListener('objectChange',()=>{if(sel)sel.position.y=0.015;}); gizmo.addEventListener('dragging-changed',e=>controls.enabled=!e.value); scene.add(gizmo); window._gizmo=gizmo;
-window._handles=[]; let sel=null;
-canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const hit=ray.intersectObjects(window._handles);if(hit.length){sel=hit[0].object;window._gizmo.attach(sel);controls.enabled=false;}else{sel=null;window._gizmo.detach();controls.enabled=true;}});
-canvas.addEventListener('pointermove',e=>{if(!sel)return;const r=canvas.getBoundingClientRect();const m=new THREE.Vector2(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);const ray=new THREE.Raycaster();ray.setFromCamera(m,camera);const plane=new THREE.Plane(new THREE.Vector3(0,1,0),-sel.position.y);const pt=new THREE.Vector3();ray.ray.intersectPlane(plane,pt);if(pt)sel.position.copy(pt);});
-canvas.addEventListener('pointerup',()=>{controls.enabled=true;});
+controls.target.set(0,0.10,-0.01); controls.enableDamping=true; controls.addEventListener('change',()=>requestRender());
 let tower = null;
 const loader = new GLTFLoader();
 function loadTower(mat){
-  loader.load(`${curTower}-${mat}.glb`, g => {
-    if (tower) scene.remove(tower);
+  const key=`${curTower}-${mat}`;
+  loader.load(`${key}.glb`, g => {
+    if (key!==`${curTower}-${curMat}`) { g.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();}}); return; }
+    if (tower) { scene.remove(tower); tower.traverse(o=>{if(o.isMesh){o.geometry.dispose(); if(o.material)o.material.dispose();}}); }
     tower = g.scene; const finishes={bronze:{color:0x9a6224,roughness:0.34,metalness:0.85},obsidian:{color:0x27334a,roughness:0.3,metalness:0.25},jade:{color:0x1e9e68,roughness:0.28,metalness:0.05},stone:{color:0x8d867a,roughness:0.72,metalness:0.0}};
     const fin=finishes[mat]||finishes.bronze;
-    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=mat==='painted'?new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.5,metalness:0,flatShading:false,envMapIntensity:0.55,clearcoat:0.25,clearcoatRoughness:0.35}):new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower);
+    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=mat==='painted'?new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.5,metalness:0,flatShading:false,envMapIntensity:0.55,clearcoat:0.25,clearcoatRoughness:0.35}):new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower); if(canvas.style.display!=='block'){canvas.style.display='block'; mv.style.display='none'; resize();} renderer.shadowMap.needsUpdate=true; requestRender();
   });
 }
 let curTower='yin-yang'; let curMat='bronze';
@@ -150,7 +150,7 @@ const dieMesh = new THREE.Mesh(
   new THREE.BoxGeometry(0.014,0.014,0.014),
   [3,4,1,6,2,5].map(n => new THREE.MeshStandardMaterial({map:dieTexture(n), roughness:0.35}))
 );
-dieMesh.castShadow=true; dieMesh.receiveShadow=true; dieMesh.visible = false; scene.add(dieMesh); window._handles=[];
+dieMesh.castShadow=true; dieMesh.receiveShadow=true; dieMesh.visible = false; scene.add(dieMesh);
 
 const world = new CANNON.World({gravity: new CANNON.Vec3(0,-9.82,0)});
 world.broadphase = new CANNON.SAPBroadphase(world);
@@ -193,19 +193,23 @@ world.addBody(dieBody);
 let rolling = false, rollStart = 0;
 const msg = document.getElementById('msg');
 document.getElementById('arBtn').onclick = async () => {
-  // If the dice-roll canvas is showing, restore model-viewer first so AR can launch.
-  if (canvas.style.display === 'block') { canvas.style.display = 'none'; mv.style.visibility = 'visible'; }
+  const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const failMsg=isIOS?'AR needs Safari on iPhone — open this page in Safari to place the tower on your desk.':(/Android/.test(ua)?'AR needs Chrome on Android — open this page in Chrome to place the tower on your desk.':'AR works on a phone — open this page on your iPhone/Android.');
+  // model-viewer is display:none while the three.js view runs (saves GPU/heat); restore it for AR.
+  canvas.style.display='none'; mv.style.display='block';
+  const hideMv=()=>{ mv.style.display='none'; canvas.style.display='block'; resize(); requestRender(); };
   try {
-    if (typeof mv.activateAR !== 'function' || mv.canActivateAR === false) throw new Error('AR unavailable');
+    // Wait until model-viewer has loaded the current model and can activate AR.
+    const deadline=Date.now()+3000;
+    while((typeof mv.activateAR!=='function'||mv.canActivateAR===false)&&Date.now()<deadline) await new Promise(r=>setTimeout(r,150));
+    if (typeof mv.activateAR!=='function'||mv.canActivateAR===false) throw new Error('AR unavailable');
+    mv.addEventListener('ar-status',e=>{ if(e.detail.status==='not-presenting') hideMv(); },{once:true});
     await mv.activateAR();
-  } catch (e) {
-    msg.textContent = 'AR works on a phone — open this page on your iPhone/Android.';
-  }
+  } catch (e) { hideMv(); msg.textContent=failMsg; }
 };
 document.getElementById('roll').onclick = () => {
-  mv.style.visibility = 'hidden';
-  canvas.style.display = 'block';
-  resize();
+  if(canvas.style.display!=='block'){canvas.style.display='block'; mv.style.display='none';}
+  resize(); renderer.shadowMap.autoUpdate=true;
   dieMesh.visible = true;
   dieBody.wakeUp();
   dieBody.position.set((Math.random()-0.5)*0.015, 0.33, -0.028+(Math.random()-0.5)*0.015);
@@ -213,8 +217,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
   rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false; window._phys=false;
-  if (tower) tower.traverse(o=>{ if(o.material){o.material=o.material.clone(); o.material.transparent=false; o.material.opacity=1; o.material.depthWrite=true;} });
-  msg.textContent = 'Fate is rolling…';
+  msg.textContent = 'Fate is rolling…'; requestRender();
 };
 function topFace(){
   const up = new THREE.Vector3(0,1,0);
@@ -229,14 +232,16 @@ function topFace(){
 function resize(){
   const w = canvas.clientWidth, h = canvas.clientHeight;
   renderer.setSize(w, h, false);
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  camera.aspect = w/h; camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  camera.aspect = w/h; camera.updateProjectionMatrix(); requestRender();
 }
 addEventListener('resize', resize);
-let last = performance.now();
+let last = performance.now(), rafId=0;
+function requestRender(){ if(!rafId && !document.hidden) rafId=requestAnimationFrame(tick); }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden){ if(rafId)cancelAnimationFrame(rafId); rafId=0; } else requestRender(); });
 function tick(now){
-  requestAnimationFrame(tick);
-  if (!rolling) { last = now; if(canvas.style.display==='block'){controls.update(); renderer.render(scene,camera);} return; }
+  rafId=0;
+  if (!rolling) { last = now; if(canvas.style.display==='block'){ const changed=controls.update(); renderer.render(scene,camera); if(changed) requestRender(); } return; }
   const dt = Math.min((now-last)/1000, 0.05); last = now;
   
   let t=(now-rollStart)/900;
@@ -295,12 +300,12 @@ function tick(now){
     
     const side = dieBody.position.x < 0 ? 'left' : 'right';
     msg.innerHTML = `<div style='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;pointer-events:none'>🎲 ${_top}</div>Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
-    setTimeout(() => { /* keep physics scene visible */
-      if (tower) tower.traverse(o=>{ if(o.material){o.material.opacity=1; o.material.transparent=false; o.material.depthWrite=true;} });
-    msg.innerHTML=''; }, 2600);
+    renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;
+    setTimeout(() => { msg.innerHTML=''; }, 2600);
   }
+  if (rolling) requestRender();
 }
-requestAnimationFrame(tick);
+requestRender();
 </script>
 <script data-goatcounter="https://3dsculptnz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
