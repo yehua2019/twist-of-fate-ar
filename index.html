@@ -51,16 +51,20 @@
   .tower.on,.mat.on{outline:2px solid #ffe9a8;outline-offset:2px;filter:brightness(1.12) saturate(1.1)}
   .cats{display:flex;justify-content:center;gap:6px;margin:0 0 5px}
   .cat{height:22px;border-radius:999px;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;background:linear-gradient(180deg,#ffe27a,#c98a2e 55%,#8a5510)}
-  .vols{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:3px 10px 5px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+  .vols{background:transparent;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:3px 10px 5px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start;scroll-snap-type:x proximity}
   .vols::-webkit-scrollbar{display:none}
   .vol{flex:0 0 auto;height:26px;scroll-snap-align:start;border-radius:999px;padding:0 12px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#5a3a1a,#33200e 55%,#1e1206);color:#dcc084}
   .vol.on{outline:2px solid #ffe9a8;outline-offset:1px;background:linear-gradient(180deg,#ffe27a,#c98a2e 55%,#8a5510);color:#fff}
-  .models{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:3px 10px 5px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,transparent,#000 18px,#000 calc(100% - 18px),transparent)}
+  .models{background:transparent;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:3px 10px 5px;margin:0 -10px;touch-action:pan-x;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
   .models::-webkit-scrollbar{display:none}
   .chip{flex:0 0 122px;width:122px;height:38px;scroll-snap-align:start;border-radius:11px;padding:4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:linear-gradient(180deg,#7a4a1e,#4a2c14 55%,#2c1a0c)}
   .chip .cname{max-width:100%;font-size:10.5px;line-height:1.15;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
   .chip .cproj{max-width:100%;font-size:7.5px;line-height:1.1;letter-spacing:.1em;text-transform:uppercase;color:#dcc084;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
   .chip.on{outline:2px solid #ffe9a8;outline-offset:1px;filter:brightness(1.18) saturate(1.1)}
+  .vol::after,.chip::after{display:none !important;content:none !important}
+  .vol{color:#e8cf96}
+  .chip{color:#fff}
+  .chip .cname,.chip .cproj{position:relative;z-index:2}
   #rollNote{display:none;margin-top:7px;font-size:11.5px;color:#cbb98f}
   .divider{height:2px;margin:16px 6px 12px;background:linear-gradient(90deg,transparent,#c9a227,transparent);opacity:.7}
   .mat{height:28px;border-radius:999px;padding:0 11px;font-size:10.5px;font-weight:700;white-space:nowrap}
@@ -357,7 +361,7 @@ const arCheckTimer=setInterval(()=>{ checkArFallback(); if (mv.canActivateAR || 
 arFallback.onclick = async () => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if (isIOS) {
-    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=205';
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=206';
     try { await navigator.clipboard.writeText(url); msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.'; }
     catch(err){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
     return;
