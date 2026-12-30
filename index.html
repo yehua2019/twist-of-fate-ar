@@ -31,6 +31,7 @@
   #arBtn,#arFallback{position:absolute;right:10px;bottom:10px;z-index:5;visibility:visible;pointer-events:auto;width:42px;height:42px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(24,20,16,.45);border:1px solid rgba(255,255,255,.55);box-shadow:0 2px 8px rgba(0,0,0,.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   #arBtn::after{display:none}
   #arBtn img,#arFallback img{width:22px;height:22px;opacity:.95;pointer-events:none}
+  #arBtn{z-index:7}
   #arFallback{display:none;z-index:6}
   .menu{margin:6px auto 2px;padding:7px 10px 9px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
   .menu-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#d9b96a;margin:0 0 5px;text-shadow:0 1px 0 #000}
@@ -55,7 +56,8 @@
   .mat[data-m="painted"]{background:linear-gradient(90deg,#14506e,#2e9bc6 38%,#7fd4ff 48%,#ffb03a 56%,#e33d12 82%,#8f1d05)}
   #roll{margin-top:8px;border-radius:999px;padding:9px 24px;font-size:14px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
   #msg{min-height:16px;color:#f0d48a;font-weight:700;margin-top:5px;font-size:13px}
-  #settle{position:fixed;inset:0;width:100% !important;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.18),rgba(0,0,0,.45) 75%)}
+  #settle{position:fixed;inset:0;width:100% !important;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none !important;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.18),rgba(0,0,0,.45) 75%)}
+  #settle *{pointer-events:none !important}
   #settle.show{display:flex}
   #settle .card{display:flex;flex-direction:column;align-items:center;gap:14px;animation:settlePop .38s cubic-bezier(.2,1.6,.4,1)}
   @keyframes settlePop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
@@ -241,13 +243,23 @@ function showSettlement(top, gateway){
 // slotted button when it can activate AR; where it cannot (e.g. some iOS
 // browsers it does not recognise), show a fallback button with a clear hint.
 const arFallback = document.getElementById('arFallback');
-function checkArFallback(){ if(!mv.canActivateAR) arFallback.style.display='flex'; else arFallback.style.display='none'; }
-mv.addEventListener('load', ()=>setTimeout(checkArFallback, 300));
-setTimeout(checkArFallback, 2500);
+// Fallback must never cover the native AR button: it stays hidden by default
+// and is only shown once model-viewer has loaded AND still cannot activate
+// AR after a grace period. Re-checks keep hiding it the moment AR becomes
+// available (canActivateAR can turn true well after the first load event).
+let mvLoaded=false, arCheckStart=Date.now();
+function checkArFallback(){
+  if (mv.canActivateAR) { arFallback.style.display='none'; return; }
+  if (mvLoaded && Date.now()-arCheckStart>4000) arFallback.style.display='flex';
+  else arFallback.style.display='none';
+}
+mv.addEventListener('load', ()=>{ mvLoaded=true; checkArFallback(); });
+mv.addEventListener('ar-status', checkArFallback);
+const arCheckTimer=setInterval(()=>{ checkArFallback(); if (mv.canActivateAR || Date.now()-arCheckStart>15000) clearInterval(arCheckTimer); }, 500);
 arFallback.onclick = async () => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if (isIOS) {
-    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=187';
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=188';
     try { await navigator.clipboard.writeText(url); msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.'; }
     catch(err){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
     return;
