@@ -55,6 +55,15 @@
   .mat[data-m="painted"]{background:linear-gradient(90deg,#14506e,#2e9bc6 38%,#7fd4ff 48%,#ffb03a 56%,#e33d12 82%,#8f1d05)}
   #roll{margin-top:8px;border-radius:999px;padding:9px 24px;font-size:14px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
   #msg{min-height:16px;color:#f0d48a;font-weight:700;margin-top:5px;font-size:13px}
+  #settle{position:fixed;inset:0;width:100% !important;z-index:50;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.18),rgba(0,0,0,.45) 75%)}
+  #settle.show{display:flex}
+  #settle .card{display:flex;flex-direction:column;align-items:center;gap:14px;animation:settlePop .38s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes settlePop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+  #settle .die{width:150px;height:150px;border-radius:30px;background:linear-gradient(145deg,#fffdf4,#f3e5c3 55%,#d9c48f);border:4px solid #8a6420;box-shadow:inset 0 3px 6px rgba(255,255,255,.9),inset 0 -14px 24px rgba(138,100,32,.35),0 22px 44px rgba(0,0,0,.6);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:20px}
+  #settle .pip{width:26px;height:26px;border-radius:50%;place-self:center;background:radial-gradient(circle at 35% 30%,#5a3a10,#1c1206 70%);box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.7);visibility:hidden}
+  #settle .pip.on{visibility:visible}
+  #settle .num{font-size:64px;font-weight:800;line-height:1;color:#ffe9a8;text-shadow:0 3px 0 #000,0 0 26px rgba(255,180,40,.75)}
+  #settle .txt{font-size:17px;font-weight:700;color:#f3e5c3;text-shadow:0 2px 3px #000;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:999px;padding:8px 20px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
   a{color:#f0d48a}
   @media (max-width:640px){
     h1{font-size:15px;margin:6px 6px 1px}
@@ -109,6 +118,7 @@
   <div id="msg"></div>
 </div>
 <p><a data-goatcounter-click="kickstarter-link" href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths">Follow TWIST OF FATE on Kickstarter</a></p>
+<div id="settle" aria-hidden="true"><div class="card"><div class="die" id="settleDie"></div><div class="num" id="settleNum"></div><div class="txt" id="settleTxt"></div></div></div>
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -208,6 +218,23 @@ dieBody.sleepSpeedLimit = 0.15; dieBody.sleepTimeLimit = 0.4;
 world.addBody(dieBody);
 let rolling = false, rollStart = 0;
 const msg = document.getElementById('msg');
+// Settlement overlay: direct child of body, fixed, above everything, so menu
+// panels / fixed body layout can never clip it (v187 restore).
+const settleEl=document.getElementById('settle'), settleDie=document.getElementById('settleDie'),
+      settleNum=document.getElementById('settleNum'), settleTxt=document.getElementById('settleTxt');
+const PIP_MAP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+for(let i=0;i<9;i++){ const p=document.createElement('div'); p.className='pip'; settleDie.appendChild(p); }
+let settleTimer=null;
+function showSettlement(top, gateway){
+  const pips=settleDie.children;
+  for(let i=0;i<9;i++) pips[i].classList.toggle('on', (PIP_MAP[top]||[]).includes(i));
+  settleNum.textContent=top;
+  settleTxt.textContent=`Rolled a ${top} — out gateway ${gateway}. Fate has decided.`;
+  settleEl.classList.remove('show'); void settleEl.offsetWidth; // restart pop animation
+  settleEl.classList.add('show');
+  clearTimeout(settleTimer);
+  settleTimer=setTimeout(()=>{ settleEl.classList.remove('show'); }, 2600);
+}
 // AR is handled internally by model-viewer via its native ar-button slot,
 // exactly like the original working version (no activateAR() call from our code,
 // no rel=ar anchor, so no USDZ download path). model-viewer only shows the
@@ -220,7 +247,7 @@ setTimeout(checkArFallback, 2500);
 arFallback.onclick = async () => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if (isIOS) {
-    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=186';
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=187';
     try { await navigator.clipboard.writeText(url); msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.'; }
     catch(err){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
     return;
@@ -237,7 +264,7 @@ document.getElementById('roll').onclick = () => {
   dieBody.angularVelocity.set(Math.random()*14-7, Math.random()*14-7, Math.random()*14-7);
   dieBody.quaternion.setFromEuler(Math.random()*3, Math.random()*3, Math.random()*3);
   rolling = true; rollStart = performance.now(); window._side = Math.random()<0.5?-1:1; window._snapped=false; window._phys=false;
-  msg.textContent = 'Fate is rolling…'; requestRender();
+  msg.textContent = 'Fate is rolling…'; settleEl.classList.remove('show'); clearTimeout(settleTimer); requestRender();
 };
 function topFace(){
   const up = new THREE.Vector3(0,1,0);
@@ -321,9 +348,11 @@ function tick(now){
     rolling = false; const _top=topFace();
     
     const side = dieBody.position.x < 0 ? 'left' : 'right';
-    msg.innerHTML = `<div style='position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:120px;pointer-events:none'>🎲 ${_top}</div>Rolled a ${_top} — out gateway ${dieBody.position.x<0?2:1}. Fate has decided.`;
+    const gateway = dieBody.position.x<0?2:1;
+    msg.textContent = `Rolled a ${_top} — out gateway ${gateway}. Fate has decided.`;
+    showSettlement(_top, gateway);
     renderer.shadowMap.autoUpdate=false; renderer.shadowMap.needsUpdate=true;
-    setTimeout(() => { msg.innerHTML=''; }, 2600);
+    setTimeout(() => { msg.textContent=''; }, 2600);
   }
   if (rolling) requestRender();
 }
