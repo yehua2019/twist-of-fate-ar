@@ -307,8 +307,18 @@ const arCheckTimer=setInterval(()=>{ checkArFallback(); if (mv.canActivateAR || 
 arFallback.onclick = async () => {
   const ua=navigator.userAgent, isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if (isIOS) {
-    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=195';
-    try { await navigator.clipboard.writeText(url); msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.'; }
+    const url='https://yehua2019.github.io/twist-of-fate-ar/?v=196';
+    // Show a message FIRST, before touching the clipboard: in some in-app
+    // browsers clipboard.writeText() can hang forever (never resolves or
+    // rejects), which made the tap look like it did nothing at all.
+    msg.textContent='AR on iPhone opens in Safari. Copying the link\u2026';
+    try {
+      await Promise.race([
+        navigator.clipboard.writeText(url),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('clipboard timeout')), 600))
+      ]);
+      msg.textContent='Link copied \u2014 open Safari and paste it, then tap the cube icon for AR.';
+    }
     catch(err){ msg.textContent='AR on iPhone opens in Safari. Copy this link and paste it in Safari: '+url; }
     return;
   }
