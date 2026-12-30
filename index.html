@@ -16,7 +16,7 @@
   .menu{max-width:640px;margin:10px auto 4px;padding:11px 10px 13px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:2px solid #8a6420;border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,225,160,.35),inset 0 0 0 4px rgba(0,0,0,.25),0 14px 30px rgba(0,0,0,.55)}
   .menu-label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d9b96a;margin:2px 0 10px;text-shadow:0 1px 0 #000}
   .towers,.mats{display:flex;justify-content:center;gap:12px;flex-wrap:nowrap}
-  .mats{gap:7px;margin-top:4px}
+  .mats{gap:6px;margin-top:4px}
   button{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit;color:#fff;border:3px solid rgba(20,12,4,.9);box-shadow:inset 0 2px 3px rgba(255,255,255,.75),inset 0 -10px 16px rgba(0,0,0,.35),0 6px 0 rgba(0,0,0,.55),0 10px 16px rgba(0,0,0,.45);text-shadow:0 2px 2px rgba(0,0,0,.55);transition:transform .08s,filter .15s}
   button::after{content:"";position:absolute;left:8%;right:8%;top:6%;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.08));pointer-events:none}
   button:active{transform:translateY(4px);box-shadow:inset 0 2px 3px rgba(255,255,255,.6),inset 0 -8px 14px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.55)}
@@ -28,11 +28,12 @@
   .tower[data-t="heaven-earth"]{background:radial-gradient(circle at 32% 24%,#c8f4ff,#2e9bc6 48%,#14506e 100%)}
   .tower.on,.mat.on{outline:3px solid #ffe9a8;outline-offset:3px;filter:brightness(1.12) saturate(1.1)}
   .divider{height:2px;margin:16px 6px 12px;background:linear-gradient(90deg,transparent,#c9a227,transparent);opacity:.7}
-  .mat{border-radius:999px;padding:9px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .mat{border-radius:999px;padding:8px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
   .mat[data-m="bronze"]{background:linear-gradient(180deg,#ffd98a,#c98a2e 52%,#8a5510)}
   .mat[data-m="obsidian"]{background:linear-gradient(180deg,#8d93a8,#343947 52%,#10131c)}
   .mat[data-m="jade"]{background:linear-gradient(180deg,#b8ffd2,#2fbf71 52%,#116b3a)}
   .mat[data-m="stone"]{background:linear-gradient(180deg,#f0ead8,#a79d86 52%,#665f4c)}
+  .mat[data-m="painted"]{background:linear-gradient(90deg,#14506e,#2e9bc6 38%,#7fd4ff 48%,#ffb03a 56%,#e33d12 82%,#8f1d05)}
   #roll{margin-top:14px;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:800;letter-spacing:.03em;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
   #msg{min-height:24px;color:#f0d48a;font-weight:700;margin-top:10px}
   a{color:#f0d48a}
@@ -65,6 +66,7 @@
     <button class="mat" data-m="obsidian">Obsidian</button>
     <button class="mat" data-m="jade">Jade</button>
     <button class="mat" data-m="stone">Stone</button>
+    <button class="mat" id="paintedBtn" data-m="painted" data-goatcounter-click="finish-painted" style="display:none">Painted</button>
   </div>
   <button id="roll" data-goatcounter-click="roll">🎲 Roll the die</button>
   <div id="msg"></div>
@@ -109,11 +111,11 @@ function loadTower(mat){
     if (tower) scene.remove(tower);
     tower = g.scene; const finishes={bronze:{color:0x9a6224,roughness:0.34,metalness:0.85},obsidian:{color:0x27334a,roughness:0.3,metalness:0.25},jade:{color:0x1e9e68,roughness:0.28,metalness:0.05},stone:{color:0x8d867a,roughness:0.72,metalness:0.0}};
     const fin=finishes[mat]||finishes.bronze;
-    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower);
+    tower.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.material=mat==='painted'?new THREE.MeshPhysicalMaterial({color:0xffffff,vertexColors:true,roughness:0.5,metalness:0,flatShading:false,envMapIntensity:0.55,clearcoat:0.25,clearcoatRoughness:0.35}):new THREE.MeshPhysicalMaterial({color:fin.color,roughness:fin.roughness,metalness:fin.metalness,flatShading:true,envMapIntensity:0.9,clearcoat:mat==='obsidian'||mat==='jade'?0.7:0.15,clearcoatRoughness:0.25});}}); scene.add(tower);
   });
 }
 let curTower='yin-yang'; let curMat='bronze';
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{curTower=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('title').textContent='TWIST OF FATE — '+b.querySelector('.name').textContent; mv.src=`${curTower}-${curMat}.glb`;mv.setAttribute('ios-src',`${curTower}-${curMat}.usdz`);loadTower(curMat);});
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{curTower=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('title').textContent='TWIST OF FATE — '+b.querySelector('.name').textContent; const pb=document.getElementById('paintedBtn'); pb.style.display=curTower==='water-fire'?'':'none'; if(curTower!=='water-fire'&&curMat==='painted'){curMat='bronze';document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m==='bronze'));} mv.src=`${curTower}-${curMat}.glb`;mv.setAttribute('ios-src',`${curTower}-${curMat}.usdz`);loadTower(curMat);});
 loadTower('bronze');
 function dieTexture(n){
   const c = document.createElement('canvas'); c.width = c.height = 128;
