@@ -56,7 +56,8 @@
   .vol{flex:0 0 auto;height:26px;scroll-snap-align:start;border-radius:999px;padding:0 12px;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(180deg,#5a3a1a,#33200e 55%,#1e1206);color:#dcc084}
   .vol.on{outline:2px solid #ffe9a8;outline-offset:1px;background:linear-gradient(180deg,#ffe27a,#c98a2e 55%,#8a5510);color:#fff}
   .vol.live{background:linear-gradient(180deg,#ffe27a,#e09a1e 55%,#9a5c08);color:#fff;border-color:rgba(90,10,4,.9)}
-  .vol.live .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2a1a;box-shadow:0 0 6px #ff2a1a,0 0 0 2px rgba(255,255,255,.85);margin-right:5px;vertical-align:1px}
+  .vol.live .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2a1a;box-shadow:0 0 6px #ff2a1a,0 0 0 2px rgba(255,255,255,.85);margin-right:5px;vertical-align:1px;animation:livePulse 1.2s ease-in-out infinite}
+  @keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
   .vol.past{opacity:.82}
   .vol-sep{flex:0 0 auto;align-self:center;width:1px;height:18px;background:linear-gradient(180deg,transparent,#c9a227,transparent);opacity:.75}
   #countdown{width:min(628px,calc(100% - 12px));margin:4px 6px 0;padding:4px 10px;border-radius:999px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.06em;color:#ffe9b8;background:linear-gradient(180deg,rgba(120,20,8,.85),rgba(60,10,4,.9));border:1px solid rgba(255,170,60,.55);box-shadow:0 2px 10px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -216,7 +217,7 @@ const mv = document.getElementById('mv');
 // Model catalogue: category -> models. Add future categories (Cup Holders etc.)
 // as new entries; roll:true only for TWIST OF FATE towers with calibrated paths.
 const VOLUMES=[
- {id:'twist',label:'Twist of Fate · Soon',live:true},
+ {id:'twist',label:'Twist of Fate · LIVE',live:true},
  {id:'vol1',label:'Vol.1 · Stone Tower'},
  {id:'vol2',label:'Vol.2 · Titans & Terrors'},
  {id:'vol3',label:'Vol.3 · Beastly Roll'},
