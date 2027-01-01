@@ -102,14 +102,19 @@
   .ks-cta{width:min(628px,calc(100% - 12px));display:flex;align-items:center;justify-content:center;gap:8px;margin:5px 6px 6px;padding:0 18px;height:46px;border-radius:999px;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:.02em;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55);background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00);border:2px solid rgba(90,10,4,.9);box-shadow:inset 0 1px 2px rgba(255,255,255,.7),inset 0 -8px 14px rgba(0,0,0,.3),0 4px 0 rgba(0,0,0,.5),0 10px 22px rgba(255,140,0,.35);-webkit-tap-highlight-color:transparent;transition:transform .08s,filter .15s}
   .ks-cta:active{transform:translateY(2px);filter:brightness(1.08)}
   .ks-cta .livedot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff2a1a;box-shadow:0 0 8px #ff2a1a,0 0 0 2px rgba(255,255,255,.9);flex:0 0 auto}
-  .subscribe{width:min(628px,calc(100% - 12px));margin:0 6px 2px;padding:7px 10px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(74,44,20,.92),rgba(38,24,12,.96));border:1px solid rgba(201,162,39,.55);box-shadow:inset 0 1px 0 rgba(255,225,160,.28),0 6px 16px rgba(0,0,0,.4)}
-  .subscribe-label{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;color:#ffe9a8;text-shadow:0 1px 0 #000;margin:0 0 6px}
+  .subscribe-fab{position:fixed;left:10px;bottom:10px;z-index:40;height:32px;padding:0 14px;border-radius:999px;background:rgba(38,24,12,.85);border:1px solid rgba(201,162,39,.6);color:#ffe9a8;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.45);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .subscribe-overlay{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);padding:16px}
+  .subscribe-overlay.show{display:flex}
+  .subscribe{width:min(420px,100%);margin:0;padding:18px 16px 16px;border-radius:20px;background:linear-gradient(180deg,rgba(74,44,20,.98),rgba(38,24,12,.98));border:1px solid rgba(201,162,39,.6);box-shadow:0 18px 44px rgba(0,0,0,.6);position:relative;animation:settlePop .3s cubic-bezier(.2,1.4,.4,1)}
+  .subscribe h2{margin:0 28px 4px 0;font-size:17px;color:#ffe9a8}
+  .subscribe p{margin:0 0 12px;font-size:13px;color:#f3e5c3;white-space:normal}
+  .subscribe-close{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:none;border:none;box-shadow:none;color:#ffe9a8;font-size:18px;cursor:pointer}
   .subscribe-row{display:flex;gap:7px;align-items:stretch}
-  .subscribe input{flex:1 1 auto;min-width:0;height:38px;border-radius:999px;border:1px solid rgba(255,225,160,.65);background:rgba(255,248,225,.96);color:#2c1a0c;padding:0 14px;font:inherit;font-size:16px;outline:none}
+  .subscribe input{flex:1 1 auto;min-width:0;height:40px;border-radius:999px;border:1px solid rgba(255,225,160,.65);background:rgba(255,248,225,.96);color:#2c1a0c;padding:0 14px;font:inherit;font-size:16px;outline:none}
   .subscribe input:focus{border-color:#ffb03a;box-shadow:0 0 0 3px rgba(255,176,58,.35)}
-  .subscribe button{flex:0 0 auto;height:38px;border-radius:999px;padding:0 18px;font-size:13px;font-weight:800;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
-  .subscribe-msg{min-height:0;font-size:11.5px;font-weight:700;color:#ffe9a8;margin-top:0}
-  .subscribe-msg.show{margin-top:6px}
+  .subscribe button[type=submit]{flex:0 0 auto;height:40px;border-radius:999px;padding:0 16px;font-size:13px;font-weight:800;background:linear-gradient(180deg,#ffe27a,#ff9d1c 52%,#c85a00)}
+  .subscribe-msg{min-height:0;font-size:12px;font-weight:700;color:#ffe9a8;margin-top:0;text-align:center}
+  .subscribe-msg.show{margin-top:8px}
   @media (max-width:640px){
     h1{font-size:13px;margin:4px 8px 0}
     p{font-size:10.5px;margin:1px 12px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -146,10 +151,9 @@
     #msg{font-size:15px}
     #rollNote{font-size:14px}
     .ks-cta{width:min(1200px,calc(100% - 32px));height:56px;font-size:19px;margin-top:8px}
-    .subscribe{width:min(1200px,calc(100% - 32px));padding:10px 14px 12px}
-    .subscribe-label{font-size:15px}
-    .subscribe input,.subscribe button{height:44px}
-    .subscribe button{font-size:15px;padding:0 26px}
+    .subscribe-fab{left:16px;bottom:16px;height:38px;font-size:14px;padding:0 18px}
+    .subscribe-overlay{align-items:center}
+    .subscribe button[type=submit]{font-size:14px;padding:0 22px}
     #arBtn,#arFallback{width:52px;height:52px;right:16px;bottom:16px}
     #arBtn img,#arFallback img{width:28px;height:28px}
   }
@@ -186,19 +190,34 @@
   <div id="msg"></div>
 </div>
 <a class="ks-cta" id="ksCta" data-goatcounter-click="kickstarter-link" href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths"><span class="livedot"></span>Back my live project on Kickstarter&nbsp;→</a>
+<button type="button" class="subscribe-fab" id="subscribeFab">✉️ New tower alerts</button>
+<div class="subscribe-overlay" id="subscribeOverlay" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle">
 <form class="subscribe" id="subscribeForm" novalidate>
-  <label class="subscribe-label" for="subscribeEmail">✉️ Get new tower alerts</label>
+  <button type="button" class="subscribe-close" id="subscribeClose" aria-label="Close">✕</button>
+  <h2 id="subscribeTitle">✉️ Get new tower alerts</h2>
+  <p>Be first to hear when a new dice tower launches. No spam.</p>
   <div class="subscribe-row">
-    <input id="subscribeEmail" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" required>
+    <input id="subscribeEmail" name="email_address" type="email" inputmode="email" autocomplete="email" placeholder="Your email address" aria-label="Your email address" required>
     <button type="submit" data-goatcounter-click="subscribe">Notify me</button>
   </div>
   <div class="subscribe-msg" id="subscribeMsg" role="status" aria-live="polite"></div>
 </form>
+</div>
 <script>
 // Placeholder until the Kit form is connected: validate locally, keep the
 // visitor on-page, and never send the address anywhere yet.
 (function(){
   var form=document.getElementById('subscribeForm'); if(!form) return;
+  var overlay=document.getElementById('subscribeOverlay');
+  var fab=document.getElementById('subscribeFab');
+  var closeBtn=document.getElementById('subscribeClose');
+  function openPop(){ if(overlay) overlay.classList.add('show'); }
+  function closePop(){ if(overlay) overlay.classList.remove('show'); try{sessionStorage.setItem('subPop','1')}catch(e){} }
+  if(fab) fab.addEventListener('click',openPop);
+  if(closeBtn) closeBtn.addEventListener('click',closePop);
+  if(overlay) overlay.addEventListener('click',function(e){ if(e.target===overlay) closePop(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePop(); });
+  try{ if(!sessionStorage.getItem('subPop')) setTimeout(openPop,8000); }catch(e){ setTimeout(openPop,8000); }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var input=document.getElementById('subscribeEmail');
@@ -206,7 +225,7 @@
     var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((input.value||'').trim());
     msg.textContent=ok?'Thanks! You are on the list for new tower alerts.':'Please enter a valid email address.';
     msg.classList.add('show');
-    if(ok){ input.value=''; input.blur(); }
+    if(ok){ input.value=''; input.blur(); setTimeout(closePop,1400); }
   });
 })();
 </script>
