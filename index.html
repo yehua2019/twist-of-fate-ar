@@ -192,7 +192,7 @@
 </div>
 <a class="ks-cta" id="ksCta" data-goatcounter-click="kickstarter-link" href="https://www.kickstarter.com/projects/loveneverchange/twist-of-fate-3d-printable-towers-of-the-dual-paths"><span class="livedot"></span>Back my live project on Kickstarter&nbsp;→</a>
 <div class="subscribe-overlay" id="subscribeOverlay" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle">
-<form class="subscribe" id="subscribeForm" novalidate>
+<form class="subscribe" id="subscribeForm" action="https://app.kit.com/forms/10431665/subscriptions" method="post" data-uid="6560e33947" novalidate>
   <button type="button" class="subscribe-close" id="subscribeClose" aria-label="Close">✕</button>
   <h2 id="subscribeTitle">✉️ Get new tower alerts</h2>
   <p>Be first to hear when a new dice tower launches. No spam.</p>
@@ -204,8 +204,7 @@
 </form>
 </div>
 <script>
-// Placeholder until the Kit form is connected: validate locally, keep the
-// visitor on-page, and never send the address anywhere yet.
+// Kit-connected: POST email_address to the Kit form, keep visitor on-page.
 (function(){
   var form=document.getElementById('subscribeForm'); if(!form) return;
   var overlay=document.getElementById('subscribeOverlay');
@@ -222,10 +221,22 @@
     e.preventDefault();
     var input=document.getElementById('subscribeEmail');
     var msg=document.getElementById('subscribeMsg');
-    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((input.value||'').trim());
-    msg.textContent=ok?'Thanks! You are on the list for new tower alerts.':'Please enter a valid email address.';
+    var email=(input.value||'').trim();
+    var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     msg.classList.add('show');
-    if(ok){ input.value=''; input.blur(); setTimeout(closePop,1400); }
+    if(!ok){ msg.textContent='Please enter a valid email address.'; return; }
+    var btn=form.querySelector('button[type=submit]');
+    if(btn) btn.disabled=true;
+    msg.textContent='Subscribing…';
+    fetch(form.action,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({email_address:email}).toString()})
+    .then(function(){
+      msg.textContent='Thanks! You are on the list for new tower alerts.';
+      input.value=''; input.blur(); setTimeout(closePop,1400);
+    })
+    .catch(function(){
+      msg.textContent='Something went wrong — please try again.';
+    })
+    .finally(function(){ if(btn) btn.disabled=false; });
   });
 })();
 </script>
